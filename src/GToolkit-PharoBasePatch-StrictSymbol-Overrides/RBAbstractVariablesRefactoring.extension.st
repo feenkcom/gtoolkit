@@ -1,6 +1,20 @@
 Extension { #name : #RBAbstractVariablesRefactoring }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
+RBAbstractVariablesRefactoring >> processAssignmentNode: aNode [
+	"Variable names are Symbols; ignore and classVariableNames are Strings (as in #processReferenceNode:)"
+	<gtPharoPatch: #StrictComparison>
+	| varName |
+	varName := aNode variable name.
+	(ignore sameContentAs: varName) ifTrue: [^self].
+	(aNode whoDefines: varName) ifNotNil: [^self].
+	(self instanceVariableNames includes: varName)
+		ifTrue: [instVarWriters add: varName].
+	(self classVariableNames includesSameContentAs: varName)
+		ifTrue: [classVarWriters add: varName]
+]
+
+{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 RBAbstractVariablesRefactoring >> processReferenceNode: aNode [
 	"Variable names are Symbols; ignore and classVariableNames are Strings"
 	<gtPharoPatch: #StrictComparison>
