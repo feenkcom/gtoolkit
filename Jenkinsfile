@@ -6,7 +6,7 @@ properties([
         parameters([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
-                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: false, description: 'Run the GToolkit examples in parallel using all available CPU cores')
+                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
@@ -106,6 +106,8 @@ class GlamorousToolkit {
     final String bump
     final boolean freshBuild
     final boolean cleanUp
+    // Set once the first agent with failing examples has been announced on Slack.
+    boolean earlyFailureNotified = false
 
     final String buildUrl
     final String jobName
@@ -420,6 +422,25 @@ class Builder extends AgentJob {
         }
     }
 
+    /**
+     * Warns on Slack, at most once per build, that examples are failing, without waiting for the other agents.
+     * It aborts nothing: it lets users decide whether to stop the build and pick up new commits.
+     * Its look differs from the final Successful/Unstable/Failed messages.
+     */
+    void notify_first_failed_examples(Triplet target, int failCount, int totalCount) {
+        if (earlyFailureNotified) {
+            return
+        }
+        earlyFailureNotified = true
+
+        try {
+            def failedTests = script.getFailedTests()
+            script.slackSend(color: '#FF8C00', message: ":rotating_light: *EARLY WARNING* :rotating_light: Examples fail on ${target.short_label()} (${failCount} of ${totalCount}), so this build will not be green. Other agents are still running. Stop the build now if you want to pick up new commits.\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+        } catch (e) {
+            script.echo "Could not send the early failed examples notification: ${e}"
+        }
+    }
+
     void on_commits_loaded() {
         def newCommitFiles = script.findFiles(glob: 'gt-releaser/newcommits*.txt')
         for (int i = 0; i < newCommitFiles.size(); ++i) {
@@ -534,6 +555,8 @@ class Builder extends AgentJob {
            fi
         """
         script.archiveArtifacts(artifacts: 'artifacts/**/*.log', allowEmptyArchive: true)
+        // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
+        script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
 }
 
@@ -825,7 +848,10 @@ class TestAndPackage extends AgentJob {
      * Should be executed after running all examples and tests.
      */
     void report_test_results() {
-        script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
+        def summary = script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
+        if (summary != null && summary.failCount > 0) {
+            build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
+        }
     }
 
     /**
