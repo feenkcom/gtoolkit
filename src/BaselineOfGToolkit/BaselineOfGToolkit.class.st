@@ -118,6 +118,9 @@ BaselineOfGToolkit >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/gtoolkit-clipboard:main/src' ];
 				baseline: 'GToolkitObjectClipboard'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-objectclipboard/src' ];
+				"should be before presenter because Notifications need UI manager..."
+				baseline: 'BlocMorphic'
+					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
 				baseline: 'GToolkitPresenter'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-presenter:main/src' ];
 				baseline: 'GToolkitTranscript'
@@ -173,8 +176,6 @@ BaselineOfGToolkit >> baseline: spec [
 				baseline: 'GToolkitMorphic'
 					with: [ spec repository: 'github://feenkcom/gtoolkit:main/src' ];
 				baseline: 'BlocExtensions'
-					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
-				baseline: 'BlocMorphic'
 					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
 				baseline: 'GToolkitVisualizerPhlow'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-visualizer:main/src' ];
