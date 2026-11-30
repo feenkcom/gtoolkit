@@ -6,7 +6,7 @@ properties([
         parameters([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
-                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: false, description: 'Run the GToolkit examples in parallel using all available CPU cores')
+                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
@@ -534,6 +534,8 @@ class Builder extends AgentJob {
            fi
         """
         script.archiveArtifacts(artifacts: 'artifacts/**/*.log', allowEmptyArchive: true)
+        // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
+        script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
 }
 
