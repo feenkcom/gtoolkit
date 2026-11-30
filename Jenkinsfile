@@ -534,6 +534,8 @@ class Builder extends AgentJob {
            fi
         """
         script.archiveArtifacts(artifacts: 'artifacts/**/*.log', allowEmptyArchive: true)
+        // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
+        script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
 }
 
