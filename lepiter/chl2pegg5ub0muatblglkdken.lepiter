@@ -103,14 +103,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-02-06T14:28:03.864965+01:00"
+						"dateAndTimeString" : "2026-11-30T17:30:06.029723+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "QwAEaErTDQCoyv1qCwzy0g=="
 				},
-				"code" : "conversations := {\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT!'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {#content -> {{#text -> 'OMG HI! I’m so excited to talk to you!'} asDictionary}} asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT! How are you today?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {#content -> {{#text -> 'SO SO GOOD! What a beautiful day it is!'} asDictionary} } asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT! Can I ask you a question?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {#content -> {{#text -> 'OF COURSE! I love answering questions and being helpful!'}\r\t\t\t\t\t\t\t\tasDictionary}} asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new\r\t\t\t\t\t\tmarkdown: 'Hello GPT! Can you tell me about the weather today?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {#content\r\t\t\t\t\t\t\t\t\t-> {{#text -> 'OHHHH, I’M SO SORRY! I don’t actually have access to this sort of information, I’m just a language model.'}\r\t\t\t\t\t\t\t\tasDictionary}} asDictionary}\r\t}.\rconversations := 10 timesCollect: [ conversations atRandom ]"
+				"code" : "conversations := {\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT!'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {'content' -> {{'text' -> 'OMG HI! I’m so excited to talk to you!'} asDictionary}} asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT! How are you today?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {'content' -> {{'text' -> 'SO SO GOOD! What a beautiful day it is!'} asDictionary} } asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new markdown: 'Hello GPT! Can I ask you a question?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {'content' -> {{'text' -> 'OF COURSE! I love answering questions and being helpful!'}\r\t\t\t\t\t\t\t\tasDictionary}} asDictionary}.\r\t\tGtLMessagesGroup withAll: {\r\t\t\tGtLOpenAIUserMessage new\r\t\t\t\t\t\tmarkdown: 'Hello GPT! Can you tell me about the weather today?'.\r\t\t\tGtLOpenAIAssistantMessage new\r\t\t\t\t\t\trawData: {'content'\r\t\t\t\t\t\t\t\t\t-> {{'text' -> 'OHHHH, I’M SO SORRY! I don’t actually have access to this sort of information, I’m just a language model.'}\r\t\t\t\t\t\t\t\tasDictionary}} asDictionary}\r\t}.\rconversations := 10 timesCollect: [ conversations atRandom ]"
 			},
 			{
 				"__type" : "textSnippet",

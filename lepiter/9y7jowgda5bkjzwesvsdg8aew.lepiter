@@ -513,14 +513,14 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2021-07-11T11:52:44.323757+02:00"
+												"dateAndTimeString" : "2026-11-30T17:30:06.040687+01:00"
 											}
 										},
 										"uid" : {
 											"__type" : "uid",
 											"uidString" : "G/YHZIKxAAAAAAAAAAAAAA=="
 										},
-										"code" : "projectIds := OrderedCollection new.\redges := OrderedCollection new.\r\rlockFileData associations collect: [ :assoc | \r\t| projectName versionName projectId |\r\tprojectName := assoc key \r\t\tcopyFrom: 1 to: (assoc key indexOf: $@ startingAt: 2) - 1.\r\tversionName := assoc value at: 'version'.\r\tprojectId := projectName,'@', versionName.\r\t(projectIds includes: projectId) ifFalse: [\r\t\tprojectIds add: projectId ].\r\t\r\t(assoc value includesKey: 'dependencies') ifTrue: [ \r\t\t(assoc value at: 'dependencies') \r\t\t\tkeysAndValuesDo: [ :dependencyName :dependencyValue |\r\t\t\t\t| targetNodeId edge |\r\t\t\t\t\r\t\t\t\ttargetNodeId := lockFileData \r\t\t\t\t\tat: dependencyName, '@', dependencyValue\r\t\t\t\t\tifPresent: [ :aTargetNode |\r\t\t\t\t\t\tdependencyName, '@', (aTargetNode at: #version) ]\r\t\t\t\t\tifAbsent: [\r\t\t\t\t\t\tdependencyName, '@', dependencyValue ].\r\t\t\t\t\t\r\t\t\t\tedge := projectId -> targetNodeId.\r\t\t\t\t(edges includes: edge) ifFalse: [\r\t\t\t\t\tedges add: edge ] ] ] ].\rmainProjectName := 'd3'.\rrootProjectIds := projectIds copy.\redges do: [ :anEdge |\r\trootProjectIds remove: anEdge value ifAbsent: [] ].\r\rrootProjectIds do: [ :aRootProjectId | \r\tedges add: mainProjectName -> aRootProjectId ].\r\rprojectIds add: mainProjectName.\r\t\r{projectIds. edges} "
+										"code" : "projectIds := OrderedCollection new.\redges := OrderedCollection new.\r\rlockFileData associations collect: [ :assoc | \r\t| projectName versionName projectId |\r\tprojectName := assoc key \r\t\tcopyFrom: 1 to: (assoc key indexOf: $@ startingAt: 2) - 1.\r\tversionName := assoc value at: 'version'.\r\tprojectId := projectName,'@', versionName.\r\t(projectIds includes: projectId) ifFalse: [\r\t\tprojectIds add: projectId ].\r\t\r\t(assoc value includesKey: 'dependencies') ifTrue: [ \r\t\t(assoc value at: 'dependencies') \r\t\t\tkeysAndValuesDo: [ :dependencyName :dependencyValue |\r\t\t\t\t| targetNodeId edge |\r\t\t\t\t\r\t\t\t\ttargetNodeId := lockFileData \r\t\t\t\t\tat: dependencyName, '@', dependencyValue\r\t\t\t\t\tifPresent: [ :aTargetNode |\r\t\t\t\t\t\tdependencyName, '@', (aTargetNode at: 'version') ]\r\t\t\t\t\tifAbsent: [\r\t\t\t\t\t\tdependencyName, '@', dependencyValue ].\r\t\t\t\t\t\r\t\t\t\tedge := projectId -> targetNodeId.\r\t\t\t\t(edges includes: edge) ifFalse: [\r\t\t\t\t\tedges add: edge ] ] ] ].\rmainProjectName := 'd3'.\rrootProjectIds := projectIds copy.\redges do: [ :anEdge |\r\trootProjectIds remove: anEdge value ifAbsent: [] ].\r\rrootProjectIds do: [ :aRootProjectId | \r\tedges add: mainProjectName -> aRootProjectId ].\r\rprojectIds add: mainProjectName.\r\t\r{projectIds. edges} "
 									}
 								]
 							},
