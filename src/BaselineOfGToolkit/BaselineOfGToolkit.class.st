@@ -174,6 +174,8 @@ BaselineOfGToolkit >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/gtoolkit:main/src' ];
 				baseline: 'BlocExtensions'
 					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
+					baseline: 'BlocMorphic'
+					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
 				baseline: 'GToolkitVisualizerPhlow'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-visualizer:main/src' ];
 				baseline: 'GToolkitScenery'
