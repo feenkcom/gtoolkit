@@ -121,6 +121,8 @@ BaselineOfGToolkit >> baseline: spec [
 				"should be before presenter because Notifications need UI manager..."
 				baseline: 'BlocMorphic'
 					with: [ spec repository: 'github://feenkcom/Bloc:main/src' ];
+				baseline: 'BrickExamples'
+					with: [ spec repository: 'github://feenkcom/Brick:main/src' ];
 				baseline: 'GToolkitPresenter'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-presenter:main/src' ];
 				baseline: 'GToolkitTranscript'
