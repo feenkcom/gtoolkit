@@ -911,8 +911,9 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "glamoroustoolkit")
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-releaser")
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-examples")
-        agent.platform().prepare_scripter_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER)
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/gt-examples/pharo-local/scripter/**/*', allowEmptyArchive: true)
+        agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "pharo-local/scripter")
+        agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
     }
 }
 
@@ -1530,9 +1531,10 @@ enum Platform {
         }
     }
 
-    void prepare_scripter_for_archive(Script script, String artifacts_dir, String examples_dir) {
-        def source_dir = "${examples_dir}/pharo-local/scripter"
-        def destination_dir = "${artifacts_dir}/${examples_dir}/pharo-local/scripter"
+    /** Copies `relative_dir` of `examples_dir` below `artifacts_dir` when it exists, keeping the original in place. */
+    void prepare_directory_for_archive(Script script, String artifacts_dir, String examples_dir, String relative_dir) {
+        def source_dir = "${examples_dir}/${relative_dir}"
+        def destination_dir = "${artifacts_dir}/${examples_dir}/${relative_dir}"
         if (this == Windows) {
             script.powershell """
                 if (Test-Path -LiteralPath '${source_dir}' -PathType Container) {
