@@ -1,6 +1,26 @@
 Extension { #name : #Package }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
+Package >> ensureTag: aTag [
+	"An empty Symbol (#'', for example from Package>>#addClassTag: 'Pkg-') also means the root tag"
+	<gtPharoPatch: #StrictComparison>
+
+	| tagName newTag |
+	(aTag isNil or: [ aTag isString and: [ aTag isEmpty ] ]) ifTrue: [ ^ self rootTag ].
+	tagName := aTag isString
+		           ifTrue: [ aTag ]
+		           ifFalse: [ aTag name ].
+
+	(self hasTag: aTag) ifTrue: [ ^ self tagNamed: tagName ].
+
+	newTag := PackageTag package: self name: tagName.
+	tags add: newTag.
+
+	self codeChangeAnnouncer announce: (PackageTagAdded to: newTag).
+	^ newTag
+]
+
+{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 Package >> hasTag: aTag [
 	"Tag names are Symbols (tagNames); callers pass Strings"
 	<gtPharoPatch: #StrictComparison>
