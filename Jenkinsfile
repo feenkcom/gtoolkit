@@ -553,8 +553,15 @@ class Builder extends AgentJob {
               mkdir ${artifacts_dir}/gt-releaser
               mv -v gt-releaser/*.log ${artifacts_dir}/gt-releaser/
            fi
+           for dir in glamoroustoolkit gt-examples gt-releaser; do
+              if [ -f \$dir/crash.dmp ]; then
+                 echo "Archiving \$dir crash.dmp"
+                 mkdir -p ${artifacts_dir}/\$dir
+                 mv -v \$dir/crash.dmp ${artifacts_dir}/\$dir/
+              fi
+           done
         """
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log', allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp', allowEmptyArchive: true)
         // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
         script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
@@ -917,7 +924,7 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-examples")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "pharo-local/scripter")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
     }
 }
 
@@ -1565,6 +1572,10 @@ enum Platform {
                   mkdir ${artifacts_dir}/${log_dir}
                   mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
                 }
+                if (Test-Path -LiteralPath '${log_dir}/crash.dmp' -PathType Leaf) {
+                  New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
+                  Move-Item -LiteralPath '${log_dir}/crash.dmp' -Destination '${artifacts_dir}/${log_dir}/'
+                }
             """
         } else {
             script.sh """
@@ -1572,7 +1583,11 @@ enum Platform {
                 if ls ${log_dir}/*.log &> /dev/null; then
                     mkdir ${artifacts_dir}/${log_dir}
                     mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
-                fi               
+                fi
+                if [ -f '${log_dir}/crash.dmp' ]; then
+                    mkdir -p '${artifacts_dir}/${log_dir}'
+                    mv '${log_dir}/crash.dmp' '${artifacts_dir}/${log_dir}/'
+                fi
             """
         }
     }
