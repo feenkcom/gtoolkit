@@ -200,9 +200,7 @@ BaselineOfGToolkit >> baseline: spec [
 				baseline: 'GToolkit4OpenAPI'
 					with: [ spec repository: 'github://feenkcom/gt4openapi:main/src' ];
 				baseline: 'RBFormatter'
-					with: [ self
-							forPharo13AndNewer: [ spec repository: 'github://j-brant/RBFormatter/src' ]
-							forOlder: [ spec repository: 'github://j-brant/RBFormatter:Pharo12/src' ] ];
+					with: [ spec repository: 'github://j-brant/RBFormatter/src' ];
 				baseline: 'GToolkitWorld'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-world:main/src' ];
 				baseline: 'GToolkitPhlowExamples'
