@@ -241,7 +241,7 @@ class GlamorousToolkit {
 
         try {
             def failedTests = script.getFailedTests()
-            script.slackSend(color: '#FF8C00', message: "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount}), so this build will not be green. Other agents are still running. Stop the build now if you want to pick up new commits.\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+            script.slackSend(color: '#FF8C00', message: "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount}).\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
         } catch (e) {
             script.echo "Could not send the early failed examples notification: ${e}"
         }
