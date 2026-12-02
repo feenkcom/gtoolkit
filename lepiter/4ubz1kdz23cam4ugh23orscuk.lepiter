@@ -1405,14 +1405,14 @@
 								"__type" : "time",
 								"time" : {
 									"__type" : "dateAndTime",
-									"dateAndTimeString" : "2024-02-19T10:54:24.054276+01:00"
+									"dateAndTimeString" : "2026-11-30T17:30:06.045836+01:00"
 								}
 							},
 							"uid" : {
 								"__type" : "uid",
 								"uidString" : "jIAQxxrODQCBbk39CSYWSQ=="
 							},
-							"code" : "aSlideshow := GtTour new.\r(aSlideshow class methods \r\tselect: [ :m | m hasPragmaNamed: 'gtSlide' ]) atRandom\r\t\tvalueWithReceiver: aSlideshow\r\t\targuments: {GtProtoLiveSlide new}."
+							"code" : "aSlideshow := GtTour new.\r(aSlideshow class methods \r\tselect: [ :m | m hasPragmaNamed: #gtSlide ]) atRandom\r\t\tvalueWithReceiver: aSlideshow\r\t\targuments: {GtProtoLiveSlide new}."
 						},
 						{
 							"__type" : "textSnippet",

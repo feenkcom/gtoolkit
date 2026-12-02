@@ -254,14 +254,14 @@
 											"__type" : "time",
 											"time" : {
 												"__type" : "dateAndTime",
-												"dateAndTimeString" : "2022-05-23T08:15:57.713394+02:00"
+												"dateAndTimeString" : "2026-11-30T17:30:06.038972+01:00"
 											}
 										},
 										"uid" : {
 											"__type" : "uid",
 											"uidString" : "BFjUi/+bDQCYb4t0BRaJSg=="
 										},
-										"code" : "dictionary := STONJSON fromString: packageJson contents.\rdependencies := dictionary at: #dependencies"
+										"code" : "dictionary := STONJSON fromString: packageJson contents.\rdependencies := dictionary at: 'dependencies'"
 									}
 								]
 							},

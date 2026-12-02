@@ -106,6 +106,8 @@ class GlamorousToolkit {
     final String bump
     final boolean freshBuild
     final boolean cleanUp
+    // Set once the first agent with failing examples has been announced on Slack.
+    boolean earlyFailureNotified = false
 
     final String buildUrl
     final String jobName
@@ -224,6 +226,25 @@ class GlamorousToolkit {
 
         read_tool_versions()
         new Builder(this, agent).execute()
+    }
+
+    /**
+     * Warns on Slack, at most once per build, that examples are failing, without waiting for the other agents.
+     * It aborts nothing: it lets users decide whether to stop the build and pick up new commits.
+     * Its look differs from the final Successful/Unstable/Failed messages.
+     */
+    void notify_first_failed_examples(Triplet target, int failCount, int totalCount) {
+        if (earlyFailureNotified) {
+            return
+        }
+        earlyFailureNotified = true
+
+        try {
+            def failedTests = script.getFailedTests()
+            script.slackSend(color: '#FF8C00', message: ":rotating_light: *EARLY WARNING* :rotating_light: Examples fail on ${target.short_label()} (${failCount} of ${totalCount}), so this build will not be green. Other agents are still running. Stop the build now if you want to pick up new commits.\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+        } catch (e) {
+            script.echo "Could not send the early failed examples notification: ${e}"
+        }
     }
 
     void test_and_package() {
@@ -532,8 +553,17 @@ class Builder extends AgentJob {
               mkdir ${artifacts_dir}/gt-releaser
               mv -v gt-releaser/*.log ${artifacts_dir}/gt-releaser/
            fi
+           for dir in glamoroustoolkit gt-examples gt-releaser; do
+              if [ -f \$dir/crash.dmp ]; then
+                 echo "Archiving \$dir crash.dmp"
+                 mkdir -p ${artifacts_dir}/\$dir
+                 mv -v \$dir/crash.dmp ${artifacts_dir}/\$dir/
+              fi
+           done
         """
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log', allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp', allowEmptyArchive: true)
+        // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
+        script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
 }
 
@@ -825,7 +855,14 @@ class TestAndPackage extends AgentJob {
      * Should be executed after running all examples and tests.
      */
     void report_test_results() {
-        script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
+        def summary = script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
+        if (summary != null && summary.failCount > 0) {
+            try {
+                build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
+            } catch (e) {
+                script.echo "Could not notify about failed examples: ${e}"
+            }
+        }
     }
 
     /**
@@ -885,8 +922,9 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "glamoroustoolkit")
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-releaser")
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-examples")
-        agent.platform().prepare_scripter_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER)
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/gt-examples/pharo-local/scripter/**/*', allowEmptyArchive: true)
+        agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "pharo-local/scripter")
+        agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
     }
 }
 
@@ -1504,9 +1542,10 @@ enum Platform {
         }
     }
 
-    void prepare_scripter_for_archive(Script script, String artifacts_dir, String examples_dir) {
-        def source_dir = "${examples_dir}/pharo-local/scripter"
-        def destination_dir = "${artifacts_dir}/${examples_dir}/pharo-local/scripter"
+    /** Copies `relative_dir` of `examples_dir` below `artifacts_dir` when it exists, keeping the original in place. */
+    void prepare_directory_for_archive(Script script, String artifacts_dir, String examples_dir, String relative_dir) {
+        def source_dir = "${examples_dir}/${relative_dir}"
+        def destination_dir = "${artifacts_dir}/${examples_dir}/${relative_dir}"
         if (this == Windows) {
             script.powershell """
                 if (Test-Path -LiteralPath '${source_dir}' -PathType Container) {
@@ -1533,6 +1572,10 @@ enum Platform {
                   mkdir ${artifacts_dir}/${log_dir}
                   mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
                 }
+                if (Test-Path -LiteralPath '${log_dir}/crash.dmp' -PathType Leaf) {
+                  New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
+                  Move-Item -LiteralPath '${log_dir}/crash.dmp' -Destination '${artifacts_dir}/${log_dir}/'
+                }
             """
         } else {
             script.sh """
@@ -1540,7 +1583,11 @@ enum Platform {
                 if ls ${log_dir}/*.log &> /dev/null; then
                     mkdir ${artifacts_dir}/${log_dir}
                     mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
-                fi               
+                fi
+                if [ -f '${log_dir}/crash.dmp' ]; then
+                    mkdir -p '${artifacts_dir}/${log_dir}'
+                    mv '${log_dir}/crash.dmp' '${artifacts_dir}/${log_dir}/'
+                fi
             """
         }
     }
