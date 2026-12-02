@@ -15,16 +15,3 @@ OCIRBuilder >> addTemp: tempKey [
 	tempMap at: aKey put: tempMap size + 1.
 	self cacheIndex: aKey
 ]
-
-{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
-OCIRBuilder >> cacheIndex: tempKey [
-	"if we have the ast, we can store the temp offset"
-	<gtPharoPatch: #StrictComparison>
-	| aKey |
-	aKey := tempKey isString ifTrue: [ tempKey asSymbol ] ifFalse: [ tempKey ].
-	self sourceNode ifNotNil: [ :sourceNode |
-		| var |
-		var := sourceNode scope lookupVar: aKey.
-		"some vars (e.g. limits in loops) do not exist on the AST level"
-		var ifNotNil: [ var index: (self currentScope tempMap at: aKey) ] ]
-]

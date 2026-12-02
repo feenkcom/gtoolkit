@@ -1,6 +1,13 @@
 Extension { #name : #OCVariableNode }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
+OCVariableNode >> references: aVariableName [
+	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings: compare by content"
+	<gtPharoPatch: #StrictComparison>
+	^ self name sameContentAs: aVariableName
+]
+
+{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 OCVariableNode class >> identifierNamed: anIdentifierName at: aPosition [
 	"The scanner answers identifiers as Strings (buffer contents); the pseudo-variable checks compare with Symbols.
 	Variable names become Symbols anyway (OCVariableNode>>#name: uses asSymbol), so convert once here."
@@ -16,11 +23,4 @@ OCVariableNode class >> identifierNamed: anIdentifierName at: aPosition [
 	aName == #super
 		ifTrue: [ ^ self superNode start: aPosition ].
 	^ self named: aName start: aPosition
-]
-
-{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
-OCVariableNode >> references: aVariableName [
-	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings"
-	<gtPharoPatch: #StrictComparison>
-	^self name = (aVariableName isString ifTrue: [ aVariableName asSymbol ] ifFalse: [ aVariableName ])
 ]

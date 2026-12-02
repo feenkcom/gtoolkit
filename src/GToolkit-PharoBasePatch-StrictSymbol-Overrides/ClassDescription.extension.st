@@ -10,12 +10,11 @@ ClassDescription >> hasProtocol: aProtocol [
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 ClassDescription >> isTaggedWith: aSymbol [
-	"Tag names are Symbols; callers pass Strings"
+	"Tag names are Symbols; callers pass Strings: compare by content"
 	<gtPharoPatch: #StrictComparison>
-
 	^ self packageTagName
 		  ifNil: [ false ]
-		  ifNotNil: [ :tag | tag = (aSymbol isString ifTrue: [ aSymbol asSymbol ] ifFalse: [ aSymbol ]) ]
+		  ifNotNil: [ :tag | tag sameContentAs: aSymbol ]
 ]
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }

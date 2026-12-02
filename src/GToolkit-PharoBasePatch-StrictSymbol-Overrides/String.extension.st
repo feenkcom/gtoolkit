@@ -7,9 +7,8 @@ String >> format: collection [
 	"('Five is {five}.' format: (Dictionary with: #five -> 5)) >>>  'Five is 5.'"
 	"('In {1} you can escape \{ by prefixing it with \\' format: {'strings'}) >>> 'In strings you can escape { by prefixing it with \' "
 	"('In \{1\} you can escape \{ by prefixing it with \\' format: {'strings'}) >>> 'In {1} you can escape { by prefixing it with \' "
-	"Placeholders are Strings; dictionaries are often keyed by Symbols: try the Symbol when the String key is absent"
+	"Placeholders are Strings; dictionaries are often keyed by Symbols: with strict comparison, try the Symbol when the String key is absent"
 	<gtPharoPatch: #StrictComparison>
-
 	^ self species
 		new: self size
 		streamContents: [ :result |
@@ -21,7 +20,7 @@ String >> format: collection [
 						ifTrue: [ | expression index |
 							expression := stream upTo: $}.
 							index := Integer readFrom: expression ifFail: [ expression ].
-							result nextPutAll: ((collection isDictionary and: [ index isString ])
+							result nextPutAll: ((Symbol strictComparison and: [ collection isDictionary and: [ index isString ] ])
 								ifTrue: [ collection at: index ifAbsent: [ collection at: index asSymbol ifAbsent: [ collection at: index ] ] ]
 								ifFalse: [ collection at: index ]) asString ]
 						ifFalse: [ currentChar == $\
