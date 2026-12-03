@@ -17,24 +17,6 @@ FLVariablesMapping >> instanceVariableNamesToSerialize [
 ]
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
-FLVariablesMapping >> map: sourceName to: destinationName [
-	"notIgnoredVariables are Symbols when serializing and Strings when materializing"
-	<gtPharoPatch: #StrictComparison>
-	| indexOfVariableToMap aName |
-	aName := sourceName isString ifTrue: [ sourceName asString ] ifFalse: [ sourceName ].
-	indexOfVariableToMap := notIgnoredVariables findFirst: [ :each |
-		(each isString and: [ aName isString ])
-			ifTrue: [ each asString = aName ]
-			ifFalse: [ each = aName ] ].
-	indexOfVariableToMap > 0
-		ifTrue: [ mapping 
-			at: indexOfVariableToMap 
-			put: (theClass
-				instVarIndexFor: destinationName
-				ifAbsent: [self error: 'Bad variable destination.'])].
-]
-
-{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 FLVariablesMapping >> materializeTraitVariablesWith: anObject [
 	"If there are any trait variables, store their values.
 	Only at this point do we know that we have trait variables

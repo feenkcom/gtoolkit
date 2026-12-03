@@ -22,20 +22,6 @@ RBAbstractClass >> removeInstanceVariable: aString [
 ]
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
-RBAbstractClass >> removeInstanceVariable: aString ifAbsent: aBlock [
-	"The model holds the names as Strings or Symbols (see directlyDefinesInstanceVariable:): remove the stored one"
-	<gtPharoPatch: #StrictComparison>
-	| aName |
-	aName := aString asString.
-	self privateInstanceVariableNames
-		remove: (self privateInstanceVariableNames
-			detect: [ :each | each asString = aName ]
-			ifNone: [ aString ])
-		ifAbsent: aBlock.
-	model removeInstanceVariable: aString from: self
-]
-
-{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 RBAbstractClass >> renameInstanceVariable: oldName to: newName around: aBlock [
 	"The names can be Strings or Symbols (see directlyDefinesInstanceVariable:)"
 	<gtPharoPatch: #StrictComparison>

@@ -32,14 +32,3 @@ MetacelloVersionSpec >> packageNamed: aString forMap: map ifAbsent: absentBlock 
 					  yourself ]
 			  ifFalse: [ absentBlock value ] ]
 ]
-
-{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
-MetacelloVersionSpec >> specsNamed: packageAndProjectNames projectDo: projectBlock packageDo: packageBlock groupDo: groupBlock [
-	"The map is keyed by Strings (see MetacelloMemberListSpec>>#mapAdd:into:)"
-	<gtPharoPatch: #StrictComparison>
-
-	| map |
-	map := self packages map.
-	packageAndProjectNames do: [ :name |
-		(map at: (name isSymbol ifTrue: [ name asString ] ifFalse: [ name ]) ifAbsent: [  ]) ifNotNil: [ :pkgSpec | pkgSpec projectDo: projectBlock packageDo: packageBlock groupDo: groupBlock ] ]
-]

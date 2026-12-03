@@ -64,11 +64,12 @@ Package >> tagNamed: aSymbol ifAbsent: aBlock [
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 Package >> tagNamed: aSymbol ifPresent: aBlock [
-	"Tag names are Symbols; callers pass Strings"
+	"Tag names are Symbols; callers pass Strings: convert the name once"
 	<gtPharoPatch: #StrictComparison>
-
+	| aName |
+	aName := aSymbol isString ifTrue: [ aSymbol asSymbol ] ifFalse: [ aSymbol ].
 	^ self tags
-		  detect: [ :each | each name = (aSymbol isString ifTrue: [ aSymbol asSymbol ] ifFalse: [ aSymbol ]) ]
+		  detect: [ :each | each name = aName ]
 		  ifFound: [ :tag | aBlock cull: tag ]
 		  ifNone: [ nil ]
 ]

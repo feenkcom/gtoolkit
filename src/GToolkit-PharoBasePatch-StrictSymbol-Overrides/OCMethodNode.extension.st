@@ -2,8 +2,8 @@ Extension { #name : #OCMethodNode }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 OCMethodNode >> defines: aName [
-	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings"
+	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings: compare by content"
 	<gtPharoPatch: #StrictComparison>
-	^ (arguments anySatisfy: [ :each | each name = (aName isString ifTrue: [ aName asSymbol ] ifFalse: [ aName ]) ])
+	^ (arguments anySatisfy: [ :each | each name sameContentAs: aName ])
 		or: [ self pragmas anySatisfy: [ :pragma | pragma defines: aName ] ]
 ]

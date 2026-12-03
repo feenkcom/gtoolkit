@@ -21,21 +21,21 @@ RBMoveMethodRefactoring >> compileDelegatorMethod [
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 RBMoveMethodRefactoring >> isMovingToArgument [
-	"Argument names are Symbols; the variable name can be a String (GT passes Strings)"
+	"Argument names are Symbols; the variable name can be a String (GT passes Strings): compare by content"
 	<gtPharoPatch: #StrictComparison>
-	^(parseTree arguments collect: [:each | each name]) includes: (variable isString ifTrue: [ variable asSymbol ] ifFalse: [ variable ])
+	^ (parseTree arguments collect: [ :each | each name ]) includesSameContentAs: variable
 ]
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 RBMoveMethodRefactoring >> removeArgument [
-	"Argument names are Symbols; the variable name can be a String (GT passes Strings)"
-	<gtPharoPatch: #StrictComparison>
 	"Removes the excess argument if any.
 	This argument is the variable which is
 	referenced by self in the classes the
 	method is moved to. "
+	"Argument names are Symbols; the variable name can be a String (GT passes Strings): compare by content"
+	<gtPharoPatch: #StrictComparison>
 	| removeIndex |
-	removeIndex := parseTree argumentNames indexOf: (variable isString ifTrue: [ variable asSymbol ] ifFalse: [ variable ]).
+	removeIndex := parseTree argumentNames findFirst: [ :each | each sameContentAs: variable ].
 	removeIndex = 0 ifFalse:
 		[parseTree
 			selector: ('' join: ((parseTree selector keywords asOrderedCollection)
