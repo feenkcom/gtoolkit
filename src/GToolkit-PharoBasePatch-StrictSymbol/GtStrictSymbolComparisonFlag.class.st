@@ -40,10 +40,28 @@ GtStrictSymbolComparisonFlag class >> isRequestedByArguments: aCollectionOfStrin
 	^ aCollectionOfStrings includes: '--strictSymbolComparison'
 ]
 
+{ #category : #testing }
+GtStrictSymbolComparisonFlag class >> isStrictComparisonInstalled [
+	"Answer whether GtStrictSymbolInstallation>>#enableStrictSymbolComparison installed strict comparison in the image:
+	the Symbol tables compare by content and String>>#= looks at the flag"
+
+	^ (Symbol classVarNamed: #SymbolTable) class == GtStringContentWeakSet
+		and: [ (String >> #=) sendsSelector: #strictComparison ]
+]
+
 { #category : #initialization }
 GtStrictSymbolComparisonFlag class >> setStrictComparison [
 
 	^ UseStrictComparison := true
+]
+
+{ #category : #testing }
+GtStrictSymbolComparisonFlag class >> shouldUseStrictComparisonFor: aCollectionOfStrings [
+	"Answer whether the image should compare strictly after starting with the command line arguments: they ask for it, and the
+	image has strict comparison installed. With the original Symbol tables, strict comparison would break Symbol interning"
+
+	^ (self isRequestedByArguments: aCollectionOfStrings)
+		and: [ self isStrictComparisonInstalled ]
 ]
 
 { #category : #initialization }
@@ -60,7 +78,7 @@ GtStrictSymbolComparisonFlag class >> startUp: resuming [
 
 	"Any string comparisons made while processing the command line should not force strict comparison"
 	UseStrictComparison := false.
-	UseStrictComparison := self isRequestedByArguments: self commandLineArguments.
+	UseStrictComparison := self shouldUseStrictComparisonFor: self commandLineArguments
 ]
 
 { #category : #testing }
