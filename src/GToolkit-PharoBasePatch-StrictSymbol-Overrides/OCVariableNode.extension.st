@@ -20,7 +20,7 @@ OCVariableNode class >> identifierNamed: anIdentifierName at: aPosition [
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 OCVariableNode >> references: aVariableName [
-	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings"
+	"Variable names are Symbols (OCVariableNode>>#name:); callers pass Strings: compare by content"
 	<gtPharoPatch: #StrictComparison>
-	^self name = (aVariableName isString ifTrue: [ aVariableName asSymbol ] ifFalse: [ aVariableName ])
+	^ self name sameContentAs: aVariableName
 ]

@@ -520,6 +520,80 @@
 					"__type" : "textStyle"
 				},
 				"string" : "[[Strict Symbol Comparison - Enabling]] "
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T19:19:34.309459+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T19:19:34.309459+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "bPmAO87qS5OU42L5YvoQYA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The Pharo methods that GT relies on are fixed for strict comparison by the package `GToolkit-PharoBasePatch-StrictSymbol-Overrides` of the gtoolkit repository; each of its methods is marked `<gtPharoPatch: #StrictComparison>` and keeps the Pharo behaviour when strict comparison is off. Their examples are in {{gtClass:GtStrictSymbolPharoOverridesExamples}}, those of the String and Symbol methods in {{gtClass:GtStrictSymbolComparisonPatchExamples}}."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T19:19:34.314254+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-03T19:19:34.314254+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "f979FZjhTRiF3d0PKCQjng=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The rules to follow when writing GT code, which names are Strings and which are Symbols, and the preferred order of fixes: [[Strict Symbol Comparison for agents developing in GT]]"
 			}
 		]
 	},

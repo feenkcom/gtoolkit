@@ -6,7 +6,7 @@ properties([
         parameters([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
-                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: false, description: 'Run the GToolkit examples in parallel using all available CPU cores')
+                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
@@ -241,7 +241,7 @@ class GlamorousToolkit {
 
         try {
             def failedTests = script.getFailedTests()
-            script.slackSend(color: '#FF8C00', message: ":rotating_light: *EARLY WARNING* :rotating_light: Examples fail on ${target.short_label()} (${failCount} of ${totalCount}), so this build will not be green. Other agents are still running. Stop the build now if you want to pick up new commits.\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+            script.slackSend(color: '#FF8C00', message: "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount}).\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
         } catch (e) {
             script.echo "Could not send the early failed examples notification: ${e}"
         }
@@ -828,7 +828,7 @@ class TestAndPackage extends AgentJob {
     void run_gtoolkit_examples() {
         delete_lepiter_directory()
         if (runParallelExamples) {
-            script.timeout(time: 45, unit: 'MINUTES', activity: true) {
+            script.timeout(time: 80, unit: 'MINUTES', activity: true) {
                 platform().exec_ui(script, "./gt-installer", "--verbose --workspace ${GlamorousToolkit.EXAMPLES_FOLDER} test ${GlamorousToolkit.TEST_OPTIONS} --parallel-examples")
             }
         } else {

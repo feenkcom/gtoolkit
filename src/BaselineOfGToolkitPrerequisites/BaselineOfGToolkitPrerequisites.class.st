@@ -462,7 +462,12 @@ BaselineOfGToolkitPrerequisites >> baseline: spec [
 			package: 'GToolkit-PharoBasePatch-Iceberg';
 			package: 'GToolkit-PharoBasePatch-PharoIndex';
 			package: 'GToolkit-PharoBasePatch-StrictSymbol';
-			package: 'GToolkit-PharoBasePatch-ForPharo12' ]
+			"Not loaded by default yet: the strict comparison overrides need the default-load analysis redone in a fresh GT first [feenkcom/gtoolkit#5273]
+			package: 'GToolkit-PharoBasePatch-StrictSymbol-Overrides'
+				with: [ spec requires: #('GToolkit-PharoBasePatch-StrictSymbol') ];"
+			package: 'GToolkit-PharoBasePatch-ForPharo12';
+			"Fixes and Pharo adjustments to help compatibility with Moltalk"
+			package: 'GToolkit-PharoBasePatch-MoltalkCompatibility' ]
 ]
 
 { #category : #accessing }
