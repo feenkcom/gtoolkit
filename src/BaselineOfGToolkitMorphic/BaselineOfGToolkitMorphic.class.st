@@ -10,10 +10,10 @@ BaselineOfGToolkitMorphic >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Bloc' with: [
-				spec repository: 'github://feenkcom/Bloc:v0.9.149/src' ].
+				spec repository: 'github://feenkcom/Bloc:v0.9.150/src' ].
 		spec
 			baseline: 'WinitMorphic' with: [
-				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.170/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.171/src' ].
 
 		spec package: 'GToolkit-Morphic' with: [
 			spec requires: #(#Bloc #WinitMorphic) ].
