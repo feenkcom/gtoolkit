@@ -7,7 +7,7 @@ properties([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
                 booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores'),
-                booleanParam(name: 'STOP_BUILDING_ON_FIRST_FAILED_AGENT', defaultValue: false, description: 'When examples fail on any agent, fail the build and abort all the other agents immediately instead of only notifying on Slack')
+                booleanParam(name: 'STOP_BUILDING_ON_FIRST_FAILED_AGENT', defaultValue: true, description: 'When examples fail on any agent, fail the build and abort all the other agents immediately instead of only notifying on Slack')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
