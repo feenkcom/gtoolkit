@@ -93,6 +93,8 @@ class GlamorousToolkit {
     // One report per example class, named <package>-<class>-Examples.xml. Narrow on purpose: the broad
     // *.xml glob would re-report the main suite, which report_test_results has already collected.
     static final EDITOR_TEST_REPORTS = EXAMPLES_FOLDER + '/GToolkit-Editor-*-Examples.xml,' + EXAMPLES_FOLDER + '/*-RustEditor-*-Examples.xml'
+    // The JUnit report of the parallel examples runner, archived as a build artifact in addition to being read by `junit`.
+    static final PARALLEL_EXAMPLES_REPORT = 'ParallelExamples.xml'
     static final RELEASE_PACKAGE_TEMPLATE = 'GlamorousToolkit-{{os}}-{{arch}}-v{{version}}.zip'
     static final DOCKER_REPOSITORY = 'feenkcom/gtoolkit'
     static final DOCKER_TENTATIVE_TAG = 'tentative'
@@ -949,7 +951,9 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-examples")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "pharo-local/scripter")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
+        // Written by the `--parallel-examples` runner (`GtRlParallelExamplesCommandLineHandler>>#writeReportFor:`) into the working directory.
+        agent.platform().prepare_file_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, GlamorousToolkit.PARALLEL_EXAMPLES_REPORT)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*,artifacts/**/gt-examples/' + GlamorousToolkit.PARALLEL_EXAMPLES_REPORT, allowEmptyArchive: true)
     }
 }
 
@@ -1584,6 +1588,27 @@ enum Platform {
                 if [ -d '${source_dir}' ]; then
                     mkdir -p '${destination_dir}'
                     cp -R '${source_dir}/.' '${destination_dir}/'
+                fi
+            """
+        }
+    }
+
+    /** Copies the file `file_name` of `examples_dir` below `artifacts_dir` when it exists, keeping the original in place for `junit`. */
+    void prepare_file_for_archive(Script script, String artifacts_dir, String examples_dir, String file_name) {
+        def source_file = "${examples_dir}/${file_name}"
+        def destination_dir = "${artifacts_dir}/${examples_dir}"
+        if (this == Windows) {
+            script.powershell """
+                if (Test-Path -LiteralPath '${source_file}' -PathType Leaf) {
+                    New-Item -ItemType Directory -Force -Path '${destination_dir}' | Out-Null
+                    Copy-Item -LiteralPath '${source_file}' -Destination '${destination_dir}' -Force
+                }
+            """
+        } else {
+            script.sh """
+                if [ -f '${source_file}' ]; then
+                    mkdir -p '${destination_dir}'
+                    cp '${source_file}' '${destination_dir}/'
                 fi
             """
         }
