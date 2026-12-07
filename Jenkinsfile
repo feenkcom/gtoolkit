@@ -6,7 +6,8 @@ properties([
         parameters([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
-                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores')
+                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores'),
+                booleanParam(name: 'STOP_BUILDING_ON_FIRST_FAILED_AGENT', defaultValue: false, description: 'When examples fail on any agent, fail the build and abort all the other agents immediately instead of only notifying on Slack')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
@@ -103,6 +104,7 @@ class GlamorousToolkit {
 
     final boolean runTests
     final boolean runExamplesInParallel
+    final boolean stopBuildingOnFirstFailedAgent
     final String bump
     final boolean freshBuild
     final boolean cleanUp
@@ -134,6 +136,7 @@ class GlamorousToolkit {
         this.agent = agent
         this.runTests = params.RUN_TESTS
         this.runExamplesInParallel = params.RUN_EXAMPLES_IN_PARALLEL
+        this.stopBuildingOnFirstFailedAgent = params.STOP_BUILDING_ON_FIRST_FAILED_AGENT
         this.freshBuild = params.FRESH_BUILD
         this.cleanUp = params.CLEAN_UP
         this.bump = params.BUMP
@@ -241,7 +244,10 @@ class GlamorousToolkit {
 
         try {
             def failedTests = script.getFailedTests()
-            script.slackSend(color: '#FF8C00', message: "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount}).\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+            def headline = stopBuildingOnFirstFailedAgent
+                    ? "*Examples fail* on ${target.short_label()} (${failCount} of ${totalCount}). *Stopping the whole build: all other agents are being aborted.*"
+                    : "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount})."
+            script.slackSend(color: '#FF8C00', message: "${headline}\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
         } catch (e) {
             script.echo "Could not send the early failed examples notification: ${e}"
         }
@@ -262,6 +268,10 @@ class GlamorousToolkit {
             }
         }
 
+        // With STOP_BUILDING_ON_FIRST_FAILED_AGENT, an error thrown by one agent aborts the branches of all the others.
+        if (stopBuildingOnFirstFailedAgent) {
+            testers.failFast = true
+        }
         script.parallel testers
     }
 
@@ -796,7 +806,7 @@ class TestAndPackage extends AgentJob {
      * Needed because report_test_results has already run inside the Test stage.
      */
     void report_editor_test_results() {
-        script.junit GlamorousToolkit.EDITOR_TEST_REPORTS
+        handle_failed_examples(script.junit(GlamorousToolkit.EDITOR_TEST_REPORTS))
     }
 
     void prepare_for_testing() {
@@ -855,13 +865,28 @@ class TestAndPackage extends AgentJob {
      * Should be executed after running all examples and tests.
      */
     void report_test_results() {
-        def summary = script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
-        if (summary != null && summary.failCount > 0) {
-            try {
-                build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
-            } catch (e) {
-                script.echo "Could not notify about failed examples: ${e}"
-            }
+        handle_failed_examples(script.junit("${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"))
+    }
+
+    /**
+     * Common reaction to a junit summary, shared by all example reports: notifies on Slack about the first failing agent
+     * and, with STOP_BUILDING_ON_FIRST_FAILED_AGENT, fails this agent so that `parallel` (failFast) aborts all the others.
+     */
+    void handle_failed_examples(summary) {
+        if (summary == null || summary.failCount <= 0) {
+            return
+        }
+
+        try {
+            build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
+        } catch (e) {
+            script.echo "Could not notify about failed examples: ${e}"
+        }
+
+        if (build.stopBuildingOnFirstFailedAgent) {
+            script.echo "STOP_BUILDING_ON_FIRST_FAILED_AGENT: examples failed on ${target.short_label()}, aborting all the other agents."
+            // Outside the try above on purpose: this error must propagate to `parallel` (failFast).
+            script.error("Examples failed on ${target.short_label()} (${summary.failCount} of ${summary.totalCount}); stopping the whole build, other agents are aborted (STOP_BUILDING_ON_FIRST_FAILED_AGENT).")
         }
     }
 
