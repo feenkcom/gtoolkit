@@ -559,6 +559,10 @@ class Builder extends AgentJob {
                  mv -v gt-examples/workerLogs/*.log ${artifacts_dir}/gt-examples/
                  mv -v gt-examples/workerLogs/*.lock ${artifacts_dir}/gt-examples/
               fi
+              if ls gt-examples/*.ston &> /dev/null; then
+                 echo "Archiving ston objects"
+                 mv -v gt-examples/*.ston ${artifacts_dir}/gt-examples/
+              fi
            fi
            if ls gt-releaser/*.log &> /dev/null; then
               echo "Archiving gt-releaser.logs"
@@ -573,7 +577,7 @@ class Builder extends AgentJob {
               fi
            done
         """
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp', allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/*.ston', allowEmptyArchive: true)
         // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
         script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
@@ -953,7 +957,7 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
         // Written by the `--parallel-examples` runner (`GtRlParallelExamplesCommandLineHandler>>#writeReportFor:`) into the working directory.
         agent.platform().prepare_file_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, GlamorousToolkit.PARALLEL_EXAMPLES_REPORT)
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*,artifacts/**/gt-examples/' + GlamorousToolkit.PARALLEL_EXAMPLES_REPORT, allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/*.ston,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*,artifacts/**/gt-examples/' + GlamorousToolkit.PARALLEL_EXAMPLES_REPORT, allowEmptyArchive: true)
     }
 }
 
