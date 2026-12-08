@@ -1,0 +1,150 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-27T07:16:04.499639+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T07:27:00.181535+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "ezS2OgVCRSuKPJ6OlxOtOQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "A Glamorous theme groups constants in subthemes, such as {{gtMethod:BrGlamorousTheme>>#default}} or {{gtMethod:BrGlamorousTheme>>#button}}. The concrete subthemes set values for the same keys in {{gtSymbol:initializeConstants}}. See {{gtMethod:BrGlamorousEditorLightTheme>>#initializeConstants}} and  {{gtMethod:BrGlamorousEditorDarkTheme>>#initializeConstants}}."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-11-27T07:16:04.524254+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T07:33:07.542633+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "LME5b82PRPCOKB34/rbhYg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "{{gtSymbol:initializeThemeable}} is defined only in the subtheme superclass and wraps constants in themeable objects such as  {{gtClass:BlThemeableColor}},  {{gtClass:BlThemeableFont}} or {{gtClass:BlThemeableNumber}} . {{gtClass:BlThemeableColor}} is meant to be polymorphic with raw colors and can be used directly in usual paint setter and Bloc resolves it against the element’s effective theme."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-01T10:48:58.835284+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T07:37:33.868907+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "DlWfV//kQTWzaVhN7q5Agw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "**Live updates.** After changing a constant, send `themeModified` to the theme. Setters such as {{gtMethod:BrGlamorousEditorTheme>>#defaultCodeFont:}} do this for you. Send {{gtSymbol:installAsDefault}} to switch the theme of open spaces."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-11-27T07:15:28.736939+01:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-01T12:44:26.957902+01:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "How theme constants are structured"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "a91d6e99-0ea6-43cf-bffd-7ba6ead3fd7e"
+	}
+}

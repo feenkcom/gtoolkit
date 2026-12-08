@@ -28,3 +28,14 @@ String >> format: collection [
 										ifFalse: [ result nextPut: stream next ] ]
 								ifFalse: [ result nextPut: currentChar ] ] ] ]
 ]
+
+{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
+String >> isValidGlobalName [
+	self ifEmpty: [ ^ false ].	"reserverd default names"
+	(self sameContentAs: 'NameOfSubclass') ifTrue: [ ^ false ].
+	(self sameContentAs: 'TNameOfTrait') ifTrue: [ ^ false ].
+
+	^ (self first isLetter and: [ self first isUppercase ])
+		and: [ self
+				allSatisfy: [ :character | character isAlphaNumeric or: [ character = $_ ] ] ]
+]
