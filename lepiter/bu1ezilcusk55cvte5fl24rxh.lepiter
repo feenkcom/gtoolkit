@@ -842,14 +842,264 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2024-10-18T16:44:13.714404+02:00"
+						"dateAndTimeString" : "2026-12-06T21:03:11.233681+01:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "m/OEhXu+DQC2aamqAG006w=="
 				},
-				"code" : "builder := GtExtensionMethodsBaseImageOverridesReportBuilder new.\rbuilder \r\timageName: 'Pharo11-SNAPSHOT-64bit-53659ed.image';\r\timageArchiveName: 'Pharo11-SNAPSHOT.build.700.sha.53659ed.arch.64bit.zip';\r\timageUrl: 'https://files.pharo.org/image/110/Pharo11-SNAPSHOT.build.700.sha.53659ed.arch.64bit.zip'.\r\rwrapper := builder buildReportForGToolkit"
+				"code" : "builder := GtExtensionMethodsBaseImageOverridesReportBuilder new.\rbuilder \r\timageName: 'Pharo13.0-SNAPSHOT-64bit-27069241a2.image';\r\timageArchiveName: 'Pharo13.0-SNAPSHOT.build.754.sha.27069241a2.arch.64bit.zip';\r\timageUrl: 'https://files.pharo.org/image/130/Pharo13.0-SNAPSHOT.build.754.sha.27069241a2.arch.64bit.zip'.\r\rwrapper := builder buildReportForGToolkit"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.830513+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.233767+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "gBUbTCTjTSOTpTsKjMCIuA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "### Impact of a Pharo upgrade on GT's overrides\n\n{{gtClass:GtPharoUpgradeImpactReportBuilder}} compares three images: the current Pharo base, a new Pharo base, and this GT image. It finds everything GT changes in Pharo (replacements, in-place patches, forks such as Zinc, class redefinitions, subclass overrides) and checks how each of those changes fares in the new base. The rules are classes under {{gtClass:GtPharoUpgradeRule}}.\n\nThe base images are run headless and only read. {{gtMethod:GtPharoUpgradeBaseImage>>#ensureDownloaded}} downloads a base image from files.pharo.org into `pharo-local/analysis-extension-methods` when no image with its sha is there yet; {{gtMethod:GtPharoUpgradeBaseImage class>>#fromUrl:}} takes the archive URL instead of major, build and sha. A build takes about 30 s, or about 60 s for a major version, plus a few seconds per download.\n\nFor a minor upgrade (same Pharo major version), the **Upgrade check** gives a pass / fail verdict, the impacts by risk, the complete Pharo diff, and the lists of GT patches that lack a `gtPharoPatch:` pragma:"
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.83512+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:57.863467+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "PPF/gmMgSZyqii3mM6gODw=="
+				},
+				"code" : "report := GtPharoUpgradeImpactReportBuilder new\n\toldBase: (GtPharoUpgradeBaseImage major: 13 build: 750 sha: '81f614957c')\r\t\tensureDownloaded;\n\tnewBase: (GtPharoUpgradeBaseImage major: 13 build: 755 sha: '942a2dff5c')\r\t\t ensureDownloaded;\n\tgtImage: GtPharoUpgradeRunningImage current;\n\tbuild"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.840626+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.840626+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "iVtDQ14pQLex+Wy2FbDGRQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "For a major upgrade, the **Port workbench** groups the same findings:\n\n- by root cause, so that one rename such as `RBRefactoryChange -> ReChange` is one item;\n- by GT repository;\n- by load phase.\n\nIt also lists renames, compile problems of GT code in the new base, and 3-way class definitions. A STON tracking file keeps the finding ids and an accepted list, so successive Pharo builds can be compared."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.841186+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:54:09.537627+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "soKloQpoTYanSbXIjkfK6g=="
+				},
+				"code" : "report := GtPharoUpgradeImpactReportBuilder new\n\toldBase: (GtPharoUpgradeBaseImage major: 13 build: 750 sha: '81f614957c') ensureDownloaded;\n\tnewBase: (GtPharoUpgradeBaseImage fromUrl: 'https://files.pharo.org/image/140/Pharo14.0-SNAPSHOT.build.800.sha.c7eaacf0db.arch.64bit.zip') ensureDownloaded;\n\tgtImage: GtPharoUpgradeRunningImage current;\n\tbuild.\nreport portWorkbenchTrackedIn: FileLocator localDirectory / 'analysis-extension-methods' / 'port-workbench-pharo14.ston'"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-07T15:07:29.844065+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.268378+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "sN/HhwMcTiOCgpZC7wgldA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "When done with a report, {{gtMethod:GtPharoUpgradeImpactReport>>#cleanUp}} deletes the base images that `ensureDownloaded` downloaded and the cached snapshots of the three images (about 13 MB per base, 40 MB for this image); images placed by hand and tracking files stay. It answers the deleted files. The report keeps what it computed; the next build downloads and computes again."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.655825+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.655825+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "7yLUHlb2S+a2PSNPPNjabQ=="
+				},
+				"code" : "report cleanUp"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.670816+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-08T16:53:09.670816+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "THoukvA5QtSzJkdlpCTewQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Examples: {{gtClass:GtPharoUpgradeImpactExamples}} has the fast, in-memory examples, one or more per rule. {{gtClass:GtPharoUpgradeSnapshotExamples}} covers the snapshot scripts, the caches and the download and clean-up (with a fake archive, no network), e.g. {{gtMethod:GtPharoUpgradeSnapshotExamples>>#cleanUpRemovesDownloadsAndCachesOnly}}. {{gtClass:GtPharoUpgradeRealRunExamples}} has the real runs, marked `<noTest>` because they need the base images on disk, e.g. {{gtMethod:GtPharoUpgradeRealRunExamples>>#report750To754}}."
 			}
 		]
 	},
