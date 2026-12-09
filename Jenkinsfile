@@ -6,7 +6,8 @@ properties([
         parameters([
                 choice(name: 'BUMP', choices: ['patch', 'minor', 'major'], description: 'What to bump when releasing'),
                 booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Run examples and tests during the build'),
-                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores')
+                booleanParam(name: 'RUN_EXAMPLES_IN_PARALLEL', defaultValue: true, description: 'Run the GToolkit examples in parallel using all available CPU cores'),
+                booleanParam(name: 'STOP_BUILDING_ON_FIRST_FAILED_AGENT', defaultValue: true, description: 'When examples fail on any agent, fail the build and abort all the other agents immediately instead of only notifying on Slack')
         ]),
         buildDiscarder(logRotator(numToKeepStr: '50')),
         disableConcurrentBuilds()
@@ -92,6 +93,8 @@ class GlamorousToolkit {
     // One report per example class, named <package>-<class>-Examples.xml. Narrow on purpose: the broad
     // *.xml glob would re-report the main suite, which report_test_results has already collected.
     static final EDITOR_TEST_REPORTS = EXAMPLES_FOLDER + '/GToolkit-Editor-*-Examples.xml,' + EXAMPLES_FOLDER + '/*-RustEditor-*-Examples.xml'
+    // The JUnit report of the parallel examples runner, archived as a build artifact in addition to being read by `junit`.
+    static final PARALLEL_EXAMPLES_REPORT = 'ParallelExamples.xml'
     static final RELEASE_PACKAGE_TEMPLATE = 'GlamorousToolkit-{{os}}-{{arch}}-v{{version}}.zip'
     static final DOCKER_REPOSITORY = 'feenkcom/gtoolkit'
     static final DOCKER_TENTATIVE_TAG = 'tentative'
@@ -103,6 +106,7 @@ class GlamorousToolkit {
 
     final boolean runTests
     final boolean runExamplesInParallel
+    final boolean stopBuildingOnFirstFailedAgent
     final String bump
     final boolean freshBuild
     final boolean cleanUp
@@ -134,6 +138,7 @@ class GlamorousToolkit {
         this.agent = agent
         this.runTests = params.RUN_TESTS
         this.runExamplesInParallel = params.RUN_EXAMPLES_IN_PARALLEL
+        this.stopBuildingOnFirstFailedAgent = params.STOP_BUILDING_ON_FIRST_FAILED_AGENT
         this.freshBuild = params.FRESH_BUILD
         this.cleanUp = params.CLEAN_UP
         this.bump = params.BUMP
@@ -241,7 +246,10 @@ class GlamorousToolkit {
 
         try {
             def failedTests = script.getFailedTests()
-            script.slackSend(color: '#FF8C00', message: "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount}).\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
+            def headline = stopBuildingOnFirstFailedAgent
+                    ? "*Examples fail* on ${target.short_label()} (${failCount} of ${totalCount}). *Stopping the whole build: all other agents are being aborted.*"
+                    : "*Examples already fail* on ${target.short_label()} (${failCount} of ${totalCount})."
+            script.slackSend(color: '#FF8C00', message: "${headline}\n<${script.env.BUILD_URL}testReport|${script.env.JOB_NAME} [${script.env.BUILD_NUMBER}]>\n${failedTests}")
         } catch (e) {
             script.echo "Could not send the early failed examples notification: ${e}"
         }
@@ -262,6 +270,10 @@ class GlamorousToolkit {
             }
         }
 
+        // With STOP_BUILDING_ON_FIRST_FAILED_AGENT, an error thrown by one agent aborts the branches of all the others.
+        if (stopBuildingOnFirstFailedAgent) {
+            testers.failFast = true
+        }
         script.parallel testers
     }
 
@@ -547,6 +559,10 @@ class Builder extends AgentJob {
                  mv -v gt-examples/workerLogs/*.log ${artifacts_dir}/gt-examples/
                  mv -v gt-examples/workerLogs/*.lock ${artifacts_dir}/gt-examples/
               fi
+              if ls gt-examples/*.ston &> /dev/null; then
+                 echo "Archiving ston objects"
+                 mv -v gt-examples/*.ston ${artifacts_dir}/gt-examples/
+              fi
            fi
            if ls gt-releaser/*.log &> /dev/null; then
               echo "Archiving gt-releaser.logs"
@@ -561,7 +577,7 @@ class Builder extends AgentJob {
               fi
            done
         """
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp', allowEmptyArchive: true)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/*.ston', allowEmptyArchive: true)
         // The new commits of all repositories, written by the releaser (see on_commits_loaded). Missing for non-fresh builds.
         script.archiveArtifacts(artifacts: "${GlamorousToolkit.RELEASER_FOLDER}/newcommits.json", allowEmptyArchive: true)
     }
@@ -796,7 +812,7 @@ class TestAndPackage extends AgentJob {
      * Needed because report_test_results has already run inside the Test stage.
      */
     void report_editor_test_results() {
-        script.junit GlamorousToolkit.EDITOR_TEST_REPORTS
+        handle_failed_examples(script.junit(GlamorousToolkit.EDITOR_TEST_REPORTS))
     }
 
     void prepare_for_testing() {
@@ -855,13 +871,28 @@ class TestAndPackage extends AgentJob {
      * Should be executed after running all examples and tests.
      */
     void report_test_results() {
-        def summary = script.junit "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"
-        if (summary != null && summary.failCount > 0) {
-            try {
-                build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
-            } catch (e) {
-                script.echo "Could not notify about failed examples: ${e}"
-            }
+        handle_failed_examples(script.junit("${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"))
+    }
+
+    /**
+     * Common reaction to a junit summary, shared by all example reports: notifies on Slack about the first failing agent
+     * and, with STOP_BUILDING_ON_FIRST_FAILED_AGENT, fails this agent so that `parallel` (failFast) aborts all the others.
+     */
+    void handle_failed_examples(summary) {
+        if (summary == null || summary.failCount <= 0) {
+            return
+        }
+
+        try {
+            build.notify_first_failed_examples(target, summary.failCount, summary.totalCount)
+        } catch (e) {
+            script.echo "Could not notify about failed examples: ${e}"
+        }
+
+        if (build.stopBuildingOnFirstFailedAgent) {
+            script.echo "STOP_BUILDING_ON_FIRST_FAILED_AGENT: examples failed on ${target.short_label()}, aborting all the other agents."
+            // Outside the try above on purpose: this error must propagate to `parallel` (failFast).
+            script.error("Examples failed on ${target.short_label()} (${summary.failCount} of ${summary.totalCount}); stopping the whole build, other agents are aborted (STOP_BUILDING_ON_FIRST_FAILED_AGENT).")
         }
     }
 
@@ -924,7 +955,9 @@ class TestAndPackage extends AgentJob {
         agent.platform().prepare_for_archive(script, "${artifacts_dir}", "gt-examples")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "pharo-local/scripter")
         agent.platform().prepare_directory_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, "workerLogs")
-        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*', allowEmptyArchive: true)
+        // Written by the `--parallel-examples` runner (`GtRlParallelExamplesCommandLineHandler>>#writeReportFor:`) into the working directory.
+        agent.platform().prepare_file_for_archive(script, "${artifacts_dir}", GlamorousToolkit.EXAMPLES_FOLDER, GlamorousToolkit.PARALLEL_EXAMPLES_REPORT)
+        script.archiveArtifacts(artifacts: 'artifacts/**/*.log,artifacts/**/*.ston,artifacts/**/crash.dmp,artifacts/**/gt-examples/pharo-local/scripter/**/*,artifacts/**/gt-examples/workerLogs/**/*,artifacts/**/gt-examples/' + GlamorousToolkit.PARALLEL_EXAMPLES_REPORT, allowEmptyArchive: true)
     }
 }
 
@@ -1564,6 +1597,27 @@ enum Platform {
         }
     }
 
+    /** Copies the file `file_name` of `examples_dir` below `artifacts_dir` when it exists, keeping the original in place for `junit`. */
+    void prepare_file_for_archive(Script script, String artifacts_dir, String examples_dir, String file_name) {
+        def source_file = "${examples_dir}/${file_name}"
+        def destination_dir = "${artifacts_dir}/${examples_dir}"
+        if (this == Windows) {
+            script.powershell """
+                if (Test-Path -LiteralPath '${source_file}' -PathType Leaf) {
+                    New-Item -ItemType Directory -Force -Path '${destination_dir}' | Out-Null
+                    Copy-Item -LiteralPath '${source_file}' -Destination '${destination_dir}' -Force
+                }
+            """
+        } else {
+            script.sh """
+                if [ -f '${source_file}' ]; then
+                    mkdir -p '${destination_dir}'
+                    cp '${source_file}' '${destination_dir}/'
+                fi
+            """
+        }
+    }
+
     void prepare_for_archive(Script script, String artifacts_dir, String log_dir) {
         if (this == Windows) {
             script.powershell """
@@ -1571,6 +1625,10 @@ enum Platform {
                 if (Get-ChildItem -Path ${log_dir} -Filter "*.log" -File) {
                   mkdir ${artifacts_dir}/${log_dir}
                   mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
+                }
+                if (Get-ChildItem -Path ${log_dir} -Filter "*.ston" -File) {
+                  New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
+                  Move-Item ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
                 }
                 if (Test-Path -LiteralPath '${log_dir}/crash.dmp' -PathType Leaf) {
                   New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
@@ -1583,6 +1641,10 @@ enum Platform {
                 if ls ${log_dir}/*.log &> /dev/null; then
                     mkdir ${artifacts_dir}/${log_dir}
                     mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
+                fi
+                if ls ${log_dir}/*.ston &> /dev/null; then
+                    mkdir -p '${artifacts_dir}/${log_dir}'
+                    mv ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
                 fi
                 if [ -f '${log_dir}/crash.dmp' ]; then
                     mkdir -p '${artifacts_dir}/${log_dir}'
