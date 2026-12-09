@@ -1626,6 +1626,10 @@ enum Platform {
                   mkdir ${artifacts_dir}/${log_dir}
                   mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
                 }
+                if (Get-ChildItem -Path ${log_dir} -Filter "*.ston" -File) {
+                  New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
+                  Move-Item ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
+                }
                 if (Test-Path -LiteralPath '${log_dir}/crash.dmp' -PathType Leaf) {
                   New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
                   Move-Item -LiteralPath '${log_dir}/crash.dmp' -Destination '${artifacts_dir}/${log_dir}/'
@@ -1637,6 +1641,10 @@ enum Platform {
                 if ls ${log_dir}/*.log &> /dev/null; then
                     mkdir ${artifacts_dir}/${log_dir}
                     mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
+                fi
+                if ls ${log_dir}/*.ston &> /dev/null; then
+                    mkdir -p '${artifacts_dir}/${log_dir}'
+                    mv ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
                 fi
                 if [ -f '${log_dir}/crash.dmp' ]; then
                     mkdir -p '${artifacts_dir}/${log_dir}'
