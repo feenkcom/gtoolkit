@@ -13,7 +13,7 @@ FFIFunctionParser >> parseArgument [
  - type name *** arg name
 
 "
-	"Tokens are Symbols in literal-array signatures and Strings in String signatures: compare the type name as a String"
+	"Type names are Symbols, in literal-array signatures and in String signatures; the original compares them with the String 'void': compare the type name as a String"
 	<gtPharoPatch: #StrictComparison>
 	"constant conditions"
 	(stream contents size = 1 and: [
@@ -47,7 +47,7 @@ FFIFunctionParser >> parseArgument [
 FFIFunctionParser >> parseType [
 
 	" parse type name and optional number of asterisks, following it"
-	"Tokens are Symbols in literal-array signatures and Strings in String signatures"
+	"Type names are Symbols, in literal-array signatures and in String signatures; compare 'const' as a String"
 	<gtPharoPatch: #StrictComparison>
 
 	| typeName ptrArity |

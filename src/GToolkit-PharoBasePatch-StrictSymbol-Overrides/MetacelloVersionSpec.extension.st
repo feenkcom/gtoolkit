@@ -2,7 +2,7 @@ Extension { #name : #MetacelloVersionSpec }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 MetacelloVersionSpec >> packageNamed: aString forMap: map ifAbsent: absentBlock [
-	"The map is keyed by Strings (see MetacelloMemberListSpec>>#mapAdd:into:); the names come as Strings and as Symbols"
+	"The names come as Strings and as Symbols; the map is a GtStringContentDictionary (MetacelloMemberListSpec>>#map), so a name finds the key of either kind"
 	<gtPharoPatch: #StrictComparison>
 
 	| importSpec aName |
