@@ -78,7 +78,7 @@ class GlamorousToolkit {
     static final EXAMPLES_FOLDER = "gt-examples"
     static final LEPITER_WINDOWS = "C:/Users/Administrator/Documents/lepiter"
     static final LEPITER_UNIX = "~/Documents/lepiter"
-    static final PHARO_IMAGE_URL = "https://dl.feenk.com/pharo/Pharo13.0-SNAPSHOT.build.750.sha.81f614957c.arch.64bit.zip"
+    static final PHARO_IMAGE_URL = "https://dl.feenk.com/pharo/Pharo13.0-SNAPSHOT.build.755.sha.942a2dff5c.arch.64bit.zip"
     static final TENTATIVE_PACKAGE_WITHOUT_GT_WORLD = 'GlamorousToolkit-image-without-world.zip'
     static final TENTATIVE_PACKAGE = 'GlamorousToolkit-tentative.zip'
     // List of rust editor packages that includes examples.
@@ -1626,6 +1626,10 @@ enum Platform {
                   mkdir ${artifacts_dir}/${log_dir}
                   mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
                 }
+                if (Get-ChildItem -Path ${log_dir} -Filter "*.ston" -File) {
+                  New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
+                  Move-Item ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
+                }
                 if (Test-Path -LiteralPath '${log_dir}/crash.dmp' -PathType Leaf) {
                   New-Item -ItemType Directory -Force -Path '${artifacts_dir}/${log_dir}' | Out-Null
                   Move-Item -LiteralPath '${log_dir}/crash.dmp' -Destination '${artifacts_dir}/${log_dir}/'
@@ -1637,6 +1641,10 @@ enum Platform {
                 if ls ${log_dir}/*.log &> /dev/null; then
                     mkdir ${artifacts_dir}/${log_dir}
                     mv ${log_dir}/*.log ${artifacts_dir}/${log_dir}/
+                fi
+                if ls ${log_dir}/*.ston &> /dev/null; then
+                    mkdir -p '${artifacts_dir}/${log_dir}'
+                    mv ${log_dir}/*.ston '${artifacts_dir}/${log_dir}/'
                 fi
                 if [ -f '${log_dir}/crash.dmp' ]; then
                     mkdir -p '${artifacts_dir}/${log_dir}'

@@ -4,12 +4,14 @@ Extension { #name : #TextStyle }
 TextStyle class >> named: familyName [
 	"Answer the TextStyle with the given name, or nil."
 	"TextStyle named: 'NewYork'"
-	"TextSharedInformation is keyed by Symbols; LogicalFontManager>>#bestFontFor:whenFindingAlternativeIgnoreAll: passes the family names as Strings (TextStyle>>#addNewFontSize: also looks up with asSymbol)"
+	"TextSharedInformation is keyed by Symbols, and by Strings (FontSet class>>#installAsTextStyle); LogicalFontManager>>#bestFontFor:whenFindingAlternativeIgnoreAll:
+	passes the family names as Strings. Look the name up as given, then, with strict comparison, a String name as its Symbol"
 	<gtPharoPatch: #StrictComparison>
 	| textStyle |
-	textStyle := TextSharedInformation
-		at: (familyName isString ifTrue: [ familyName asSymbol ] ifFalse: [ familyName ])
-		ifAbsent: [ ^ nil ].
+	textStyle := TextSharedInformation at: familyName ifAbsent: [
+		(Symbol strictComparison and: [ familyName isString and: [ familyName isSymbol not ] ])
+			ifFalse: [ ^ nil ].
+		TextSharedInformation at: familyName asSymbol ifAbsent: [ ^ nil ] ].
 	(textStyle isKindOf: self) ifFalse: [ ^ nil ].
 	^ textStyle
 ]

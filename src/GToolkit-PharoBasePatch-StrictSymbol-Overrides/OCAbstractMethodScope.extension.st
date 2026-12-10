@@ -1,16 +1,26 @@
 Extension { #name : #OCAbstractMethodScope }
 
 { #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
+OCAbstractMethodScope >> lookupLocalVar: aName [
+	"Answer the variable of the method or block named aName, or nil"
+	<gtPharoPatch: #StrictComparison>
+	copiedVars at: aName ifPresent: [ :v | ^ v ].
+	tempVector at: aName ifPresent: [ :v | ^ v ].
+	tempVars at: aName ifPresent: [ :v | ^ v ].
+	aName = self tempVectorName ifTrue: [ ^ self tempVectorVar ].
+	^ nil
+]
+
+{ #category : #'*GToolkit-PharoBasePatch-StrictSymbol-Overrides' }
 OCAbstractMethodScope >> lookupVar: name [
-	"Variable names are Symbols; callers such as Context>>#tempNamed: pass Strings.
+	"Variable names are Symbols, except the empty names of parse error nodes (Strings); callers such as Context>>#tempNamed: pass Strings.
+	Look the name up as given, then a String name as its Symbol.
 	The temp vector name is compared with =, so the method also works while tempVectorName is the original (a new String)"
 	<gtPharoPatch: #StrictComparison>
 	| aName |
+	(self lookupLocalVar: name) ifNotNil: [ :v | ^ v ].
 	aName := name isString ifTrue: [ name asSymbol ] ifFalse: [ name ].
-	copiedVars at: aName ifPresent: [:v | ^ v].
-	tempVector at: aName ifPresent: [:v | ^ v].
-	tempVars at: aName ifPresent: [:v | ^ v].
-	aName = self tempVectorName ifTrue: [ ^ self tempVectorVar ].
+	aName == name ifFalse: [ (self lookupLocalVar: aName) ifNotNil: [ :v | ^ v ] ].
 	^ super lookupVar: aName
 ]
 
