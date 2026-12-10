@@ -1,6 +1,7 @@
 import hudson.tasks.test.AbstractTestResultAction
 import hudson.model.Actionable
 import hudson.tasks.junit.CaseResult
+import org.jenkinsci.plugins.workflow.steps.FlowInterruptedException
 
 properties([
         parameters([
@@ -870,8 +871,9 @@ class TestAndPackage extends AgentJob {
      * Analyses and reports the test results.
      * Should be executed after running all examples and tests.
      */
-    void report_test_results() {
-        handle_failed_examples(script.junit("${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml"))
+    void report_test_results(boolean allowEmptyResults = false) {
+        handle_failed_examples(script.junit(testResults: "${GlamorousToolkit.EXAMPLES_FOLDER}/*.xml",
+                allowEmptyResults: allowEmptyResults))
     }
 
     /**
@@ -1093,8 +1095,19 @@ class GemstoneExamples extends TestAndPackageWithRemoteRepositories {
             script.timeout(time: 240, unit: 'MINUTES') {
                 prepare_for_testing()
                 delete_lepiter_directory()
-                run_gemstone_examples()
-                report_test_results()
+                boolean examplesSucceeded = false
+                boolean examplesInterrupted = false
+                try {
+                    run_gemstone_examples()
+                    examplesSucceeded = true
+                } catch (FlowInterruptedException interruption) {
+                    examplesInterrupted = true
+                    throw interruption
+                } finally {
+                    if (!examplesInterrupted) {
+                        report_test_results(!examplesSucceeded)
+                    }
+                }
             }
         }
     }
