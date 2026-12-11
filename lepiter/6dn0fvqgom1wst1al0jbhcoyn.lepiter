@@ -874,6 +874,43 @@
 					"__type" : "textStyle"
 				},
 				"string" : "## Scheduling checks"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-11T14:41:47.819642+01:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-11T14:41:47.819642+01:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "D9GZQIZWR+WQv7iTH6wNpw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "The parallel CI command selects its machine configuration through {{gtClass:GtRlFeenkCiChecksRunnerConfiguration}}. Instance IDs are UTF-8 encoded and hashed with SHA-256; XOR of the first and last 16 digest bytes becomes the UUID used for block lookup. Unknown IDs and unavailable metadata use the default configuration. Selection diagnostics contain the UUID and the UUID/default configuration label. {{gtClass:GtRlFeenkCiChecksRunnerConfigurationExamples}} documents the deterministic mapping, lookup, fallback and diagnostics."
 			}
 		]
 	},
