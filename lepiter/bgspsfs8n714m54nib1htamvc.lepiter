@@ -1,0 +1,511 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:39:29.818913-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:39:29.818913-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "z/BE8/hkRvmB+koWa03RCw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "This page explains how an LLM agent cleans (decouples) the package dependencies of a Glamorous Toolkit package. A typical request is: \"remove the dependency of package A on package B\", or \"make package A depend only on these packages\". Read the whole page before starting, and follow the working rules below."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.038716-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:42:43.695316-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "DPCtJgVoS86kgwAtewhtVA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## Working rules\n\n- Work in small, reviewable steps. Each step removes one dependency (or one cause of a dependency) and has a narrow behavioral goal.\n- Write a plan first (what depends on what, which technique for each cause) and wait for the user to review it. Implement a step only when the user says so.\n- New and modified code must be covered by examples (`<gtExample>`). Use `BlScripter` for UI elements.\n- Do not change behavior. Compare the examples before and after (see below)."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.051339-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.051339-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "jUpqpZNmSdu+4jnhHAovZQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 1. Capture the package dependencies before the change\n\nBefore you change any code, capture the dependency report of every package that you may touch: the package you clean, and the packages that you expect to change (for example the package that gets a provider or glue code). {{gtClass:GtPackageDependencyStatusAnalyzer}} computes a {{gtClass:GtPackageDependencyStatuses}} report. It combines the code dependencies ({{gtMethod:Package>>#gtDependencies}}), the declared rules (`mustNotDependOn`, `mustOnlyDependOn`) and the baseline information.\n\nA report is a snapshot (see `analyzedAt`): it is not updated later, so it can serve as the \"before\" state. Keep it in a variable that you can bind in later evaluations (use the `objectId` that the evaluation tool returns and pass it in `bindings`), or in the object storage."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.05635-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.05635-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "mIrXgr1UQ/iYta8YBdL91Q=="
+				},
+				"code" : "\"Capture the 'before' reports (do this before changing any code).\"\n| packageNames |\npackageNames := #('GToolkit-Phlow' 'GToolkit-Phlow-Filters').\npackageNames collect: [ :eachName |\n\teachName -> (GtPackageDependencyStatusAnalyzer package: eachName asPackage) analyze ]"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.06363-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.06363-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "6xgmieicQ7enPLazArAukQ=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 2. Capture the example baseline\n\nRun the examples of the package that you clean and of its `-Examples` package with `examplesInClassesRun`, and record the counts (total, successes, failures, errors, skipped, notRunnable) and the names of failing examples. A full run of a big package may time out: run it per example class. Some UI examples are flaky (for example `BrEditorWrongThreadError` in `worldTab*` examples): run a failing example twice before you blame your change."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.071757-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:45:13.507029-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "l6vk8NXwSdSGR9CjAtw/4w=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 3. Find why the dependency exists\n\nA package dependency is created by (a) a global (class) reference in a method, (b) a superclass, (c) a trait in a trait composition, (d) an extension method defined in another package. Find all of them for the one package you want to get rid of; do not guess.\n\n- {{gtMethod:Package>>#gtDependencies}} answers the dependencies with their kind: {{gtClass:GtPharoClassReference}}, {{gtClass:GtPharoInheritance}}, {{gtClass:GtPharoTraitUsage}}, {{gtClass:GtPharoClassExtension}}. The `to` of a dependency is the target.\n- `GtPharoPackageDependenciesConstraint new packageIssuesOf: 'PackageName'` answers the issues of the declared rules (empty means clean).\n- To list the methods that reference a class of the other package, scan the methods of the package: `m ast variableNodes` with `isGlobal`, and look the global up in `Smalltalk`. For traits, look at `aClass traits`.\n- Use `classReferences`, `methodReferences` and `getImplementors` to see who else uses a class that you plan to move or change."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.075571-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.075571-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "qNbIX6thT8CstwOKr7e0Vw=="
+				},
+				"code" : "\"Which classes of 'GToolkit-Phlow' use a class or trait of 'GToolkit-Utility-Basic'?\"\n| basic found |\nbasic := 'GToolkit-Utility-Basic' asPackage.\nfound := Set new.\n'GToolkit-Phlow' asPackage methods do: [ :eachMethod |\n\teachMethod ast variableNodes do: [ :eachNode |\n\t\teachNode isGlobal ifTrue: [\n\t\t\t(Smalltalk at: eachNode name ifAbsent: [ nil ]) ifNotNil: [ :aGlobal |\n\t\t\t\t(aGlobal isBehavior and: [ aGlobal package = basic ]) ifTrue: [\n\t\t\t\t\tfound add: aGlobal name -> eachMethod printString ] ] ] ] ].\n'GToolkit-Phlow' asPackage classes do: [ :eachClass |\n\teachClass traits do: [ :eachTrait |\n\t\teachTrait package = basic ifTrue: [ found add: eachTrait name -> eachClass name ] ] ].\nfound asArray"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.096209-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:50:31.859714-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "l47g2DGVRtGgdjppNiTPlw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 4. Techniques\n\nPick the simplest technique that fits the cause. Prefer a technique that keeps the public API of the classes unchanged.\n\n### Replace a class check with a polymorphic hook\n\nIf code does `x isKindOf: AClassFromOtherPackage` (or an assertion with such a class), add a testing method such as `isPhlowMenuItemGroupConfiguration` on `Object` (answers `false`) in the base package and override it in the classes that qualify. Example: {{gtMethod:GtPhlowAction>>#menuItemGroup:}} asks the hook instead of referencing the class of the other package.\n\n### Replace a hard-coded collaborator with a provider (pragma) and a default\n\nIf the base package instantiates or calls a class of a higher-level package, define an abstract class with a harmless default in the base package, and let the other package contribute an implementation through a pragma (`<gtMethodSpawner>`, `<gtPhlowEmbeddedPlayground>`). The provider has a priority; the lowest priority wins; providers that fail are skipped. `current` is computed each time and not cached, so loading or unloading a package works. Examples: {{gtClass:GtMethodSpawner}} (in `GToolkit-Phlow-Filters`, provided by `GToolkit-Coder-UI`) and {{gtClass:GtPhlowEmbeddedPlayground}} (in `GToolkit-Phlow`, provided by `GToolkit-Inspector`). Give the class an \"Available ...\" class view so the providers can be inspected, and write examples for the pick logic (no providers, priority, failing provider, not cached).\n\n### Move the code to the package that owns the dependency\n\nIf a method in the base package only exists to talk to another package, move it there as an extension method (protocol `*OtherPackage`). Example: {{gtSymbol:asRemoteSelection}} and friends moved from {{gtPackage:GToolkit-Phlow}} to {{gtPackage:GToolkit-RemoteGt}}. Do the same for examples that only test the other package: move them to that package's examples.\n\n### Make a local copy of a trait\n\nWhen a package uses a small trait only for a few methods, copy the trait into the lowest package that is allowed to hold it, give it a package-specific name, and switch the users. Examples: {{gtClass:TGtPhlowOptions}} (copy of {{gtClass:TGtOptions}}, in {{gtPackage:GToolkit-Phlow}}) and {{gtClass:TGtPhlowUniqueInstance}}(copy of {{gtClass:TGtUniqueInstance}}, in {{gtPackage:GToolkit-Phlow-Model}}). Keep the same selectors, so callers do not change. Leave out methods that need a forbidden dependency (the Brick-based {{gtSymbol:gtInstanceButtonFor:}}), and say so in the trait comment. Changing the class-side or instance-side slots of a class that has many subclasses rebuilds all of them: swap only the trait composition (do not redeclare slots) and do it for one class first; a hang there can require a new image.\n\n### Replace a trait with explicit methods\n\nIf only a few trait methods are used, remove the trait and compile explicit methods in the class. Example: {{gtClass:TGtAnnouncer}} was replaced by {{gtSymbol:announce:}}, {{gtSymbol:when:do:}}, {{gtSymbol:when:do:for:}}, {{gtSymbol:when:send:to:}}, {{gtSymbol:weak}}, {{gtSymbol:unsubscribe:}} and {{gtSymbol:hasSubscriber:}} that delegate to the `announcer` slot of {{gtClass:GtPhlowAnnouncingDefiningMethods}}. Check the senders of each dropped method first.\n\n### Extract a small class\n\nIf a dependency is used for one small function (for example freezing an exception), create a small class in the base package ({{gtClass:GtFilterExceptionFreezer}}) instead of calling the other package."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.102855-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.102855-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "lUqq6JvNTc6YKjmGG8Hzkw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 5. Lock the result in the manifest\n\nAfter the dependency is gone, protect it. Each package has a `PackageManifest` subclass (for example {{gtClass:ManifestGToolkitPhlow}}) with class-side methods `mustOnlyDependOn` (a closed list of allowed packages, preferred) and `mustNotDependOn` (forbidden packages). Take the list for `mustOnlyDependOn` from the current dependencies after the cleanup (include the targets of class references, inheritance, trait usage and extensions), then check that `GtPharoPackageDependenciesConstraint new packageIssuesOf:` answers an empty collection. Do not add a `mustNotDependOn` that a `mustOnlyDependOn` already implies."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.10922-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:51:08.084387-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "9Eyo1R4nRAevXvcChpgsbw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 6. Verify\n\n- Re-run the examples that you recorded in the baseline and compare the counts. Explain every difference (new examples add to the total; flaky UI examples can fail differently on each run).\n- Run {{gtSymbol:packageIssuesOf:}} for the cleaned package and for each package that received code.\n- Check that every new class and method has an example, and that a changed behavior is covered.\n- Look for other users of what you changed in the whole image (`classReferences`, `methodReferences`), not only in the package you clean."
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.11513-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:52:08.339096-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "DjjIQVuQTA2CTzHHdhIrEg=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 7. Capture the package dependencies after the change and give the comparison to the user\n\nWhen the request is finished, capture the dependency reports again for the same packages that you captured before, and build one {{gtClass:GtPackageDependencyStatusesComparison}} per package with {{gtMethod:GtPackageDependencyStatusesComparison class>>#before:after: | label=#selector}}. A comparison answers a {{gtClass:GtPackageDependencyStatusChange}} for each depended-on package: added, removed, changed or unchanged.\n\nProvide the comparison objects to the user: evaluate them with the code evaluation tool so that the objects are returned (and have an `objectId` and a playground page), and tell the user which comparison belongs to which package and what the important changes are (for example: \"`GToolkit-Utility-Basic` removed\"). Do not only summarize them in text. If a comparison shows an added dependency that you did not intend, say so and explain it."
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.118955-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.118955-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "RZmvLpMJR4ysZ+XfBziNUA=="
+				},
+				"code" : "\"Build the comparisons after the change. 'beforeReports' holds the package name -> before report associations captured earlier.\"\n| beforeReports |\nbeforeReports := Dictionary new. \"bind the captured reports here\"\n^ beforeReports keys collect: [ :eachName |\n\teachName -> (GtPackageDependencyStatusesComparison\n\t\tbefore: (beforeReports at: eachName)\n\t\tafter: (GtPackageDependencyStatusAnalyzer package: eachName asPackage) analyze) ]"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.133349-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-10T21:40:02.133349-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "m/Se3JuLQ+aB+BT0A30fNA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "## 8. Final report to the user\n\nEnd with a short report that has: what was removed or changed and with which technique; the comparison objects (see above); the example counts before and after; items that you noticed but deferred (for example other classes that still call the other package directly); the repositories that changed and the suggested commit messages. Keep commit messages short, quote code identifiers with backticks, and put the issue at the end of the first line, for example `[feenkcom/gtoolkit#5354]`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-10T21:34:48.101586-03:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-10T21:34:48.101586-03:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Cleaning package dependecies"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "4883cd87-fd27-4ded-95c5-b70e8f47afc1"
+	}
+}
