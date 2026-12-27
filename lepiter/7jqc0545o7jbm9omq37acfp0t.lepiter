@@ -66,7 +66,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-09T23:59:58.529211+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.288116+02:00"
 					}
 				},
 				"uid" : {
@@ -76,7 +76,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "Inspect {{gtClass:GtLACPClaudeCodeSessionStore}} or {{gtClass:GtLACPCodexSessionStore}} to browse saved sessions."
+				"string" : "Inspect {{gtClass:GtLClaudeCodeSessionStore}} or {{gtClass:GtLCodexSessionStore}} to browse saved sessions. {{gtMethod:GtLSessionStore class>>#forUser}} gives the store of your own sessions."
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -103,14 +103,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:28:38.205759+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.292233+02:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "y1Uy2vQRScW2I0myJeXW7Q=="
 				},
-				"code" : "claudeStore := GtLACPClaudeCodeSessionStore new read.\nclaudeStore"
+				"code" : "claudeStore := GtLClaudeCodeSessionStore forUser read.\nclaudeStore"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -137,14 +137,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:28:38.211134+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.293959+02:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "d1GoBtB5T3+C2DTA1LHPRA=="
 				},
-				"code" : "codexStore := GtLACPCodexSessionStore new read.\ncodexStore"
+				"code" : "codexStore := GtLCodexSessionStore forUser read.\ncodexStore"
 			},
 			{
 				"__type" : "textSnippet",
@@ -171,7 +171,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-09T23:59:58.559004+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.294986+02:00"
 					}
 				},
 				"uid" : {
@@ -181,7 +181,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "Inspect a stored session and click **Load session** to open its ACP chat, or send {{gtMethod:GtLACPStoredSession>>#load}}. Its type selects the matching client:"
+				"string" : "Inspect a stored session and click **Load session** to open its ACP chat, or send {{gtMethod:GtLStoredSession>>#load}}. Its type selects the matching client:"
 			},
 			{
 				"__type" : "textSnippet",
@@ -245,7 +245,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:41:11.660759+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.295976+02:00"
 					}
 				},
 				"uid" : {
@@ -255,7 +255,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "Replace the ID below to load a Claude Code session with {{gtMethod:GtLACPExternalSessionStore>>loadSession:configureClient:}}. The store finds the project directory and creates the matching client:"
+				"string" : "Replace the ID below to load a Claude Code session with {{gtMethod:GtLSessionStore>>#loadSession:configureClient:}}. The store finds the project directory and creates the matching client:"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -316,7 +316,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:41:13.705418+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.29667+02:00"
 					}
 				},
 				"uid" : {
@@ -326,7 +326,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "For Codex, use `codexStore` in the same expression. Send {{gtMethod:GtLACPExternalSessionStore>>read}} again to refresh the list."
+				"string" : "For Codex, use `codexStore` in the same expression. Send {{gtMethod:GtLSessionStore>>#read}} again to refresh the list."
 			},
 			{
 				"__type" : "textSnippet",
@@ -353,7 +353,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:41:16.379219+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.297274+02:00"
 					}
 				},
 				"uid" : {
@@ -363,7 +363,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "When only the ID is known, traverse both stores using {{gtMethod:GtLACPExternalSessionStore>>sessionWithId:ifPresent:}}:"
+				"string" : "When only the ID is known, traverse both stores using {{gtMethod:GtLSessionStore>>#sessionWithId:ifPresent:}}:"
 			},
 			{
 				"__type" : "pharoSnippet",
@@ -390,14 +390,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T00:28:38.240639+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.297729+02:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "16Nk5A0aTfex4pEJbus4Jw=="
 				},
-				"code" : "sessionId := 'your-session-id'.\nsession := nil.\nstores := {\n    GtLACPClaudeCodeSessionStore new read.\n    GtLACPCodexSessionStore new read }.\n\nstores do: [ :store |\n    store\n        sessionWithId: sessionId\n        ifPresent: [ :storedSession |\n            session := store\n                loadSession: storedSession sessionId\n                configureClient: [ :client |\n                    client configuration requestTimeout: 180 ] ] ].\n\nsession"
+				"code" : "sessionId := 'your-session-id'.\nsession := nil.\nstores := {\n    GtLClaudeCodeSessionStore forUser read.\n    GtLCodexSessionStore forUser read }.\n\nstores do: [ :store |\n    store\n        sessionWithId: sessionId\n        ifPresent: [ :storedSession |\n            session := store\n                loadSession: storedSession sessionId\n                configureClient: [ :client |\n                    client configuration requestTimeout: 180 ] ] ].\n\nsession"
 			},
 			{
 				"__type" : "textSnippet",
@@ -461,7 +461,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-11-07T22:44:30.535191+01:00"
+						"dateAndTimeString" : "2026-12-27T11:28:43.298986+02:00"
 					}
 				},
 				"uid" : {
@@ -471,7 +471,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "To continue a closed {{gtClass:GtLACPSession}}, use {{gtMethod:GtLACPSession>>reopen}}. This keeps the existing conversation objects and requires an agent that supports resuming without history replay:"
+				"string" : "To continue a closed {{gtClass:GtLACPSession}}, use {{gtMethod:GtLACPSession>>#reopen}}. This keeps the existing conversation objects and requires an agent that supports resuming without history replay:"
 			}
 		]
 	},
