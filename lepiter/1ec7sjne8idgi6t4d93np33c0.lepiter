@@ -1,0 +1,76 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-29T17:02:12.506389-03:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-29T17:02:12.506389-03:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "VuCtdX0PRhKVhhK0aF6erA=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "When a commit relates to a GitHub issue, reference it at the end of the summary line, in brackets:\n\n```text\nanimate the tree flow layout [feenkcom/gtoolkit#5399]\n```\n\n- Always use the full form `owner/repository#number`, even when the issue is in the repository you commit to. A bare `#5399` points to the wrong issue when the issue is tracked elsewhere (most are in `feenkcom/gtoolkit`).\n- Use only issue numbers given by the user or found in the task. Never guess a number; if there is none, omit the reference or ask.\n- For several issues, give each its own brackets: `[feenkcom/gtoolkit#5399] [feenkcom/gtoolkit-editor#12]`.\n- Do not use closing keywords (`close`, `fix`, `resolve`, and their variants) before a reference unless the user wants the commit to close the issue. GitHub closes it once the commit reaches the default branch. To close it, add a separate line: `Fixes feenkcom/gtoolkit#5399`."
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-29T17:02:10.984335-03:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "<unknown>"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-29T17:02:10.984335-03:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "GitHub issue references in commit messages"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "a018a291-228c-4745-afc4-278e69859e17"
+	}
+}
