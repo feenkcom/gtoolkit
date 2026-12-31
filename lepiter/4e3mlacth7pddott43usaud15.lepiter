@@ -45,6 +45,43 @@
 								"__type" : "textStyle"
 							},
 							"string" : "- Smalltalk classes using `{{gtClass:ClassName}}`, where `ClassName` is the name of the class to be referenced.\n- Smalltalk methods using `{{gtMethod:ClassName>>#methodName}}`, where `ClassName` is the name of the class and `methodName` is the name of the method.\r- Smalltalk objects using `{{gtObject:id=idValue|show=#someViewFor:|fallbackLabelString='fallback message'}}`, where `idValue` is the value identifying the objects in the current object storage, `#someViewFor:` is an optional message denoting a view selector applicable to the object, and `fallback message` is an optional short message describing the object for the case when the object is removed from the storage.\n- Smalltalk packages using `{{gtPackage:Package-Name}}`, where `Package-Name` is the name of the package to be referenced. For package tags use `{{gtPackage:Package-Name|tag=Package-Tag}}`, where `Package-Tag` is the tag to be referenced in the package `Package-Name`.\n- Smalltalk git repository using `{{gtGitRepository:Repository-Name}}`, where `Repository-Name` is the name of the repository to be referenced. \n- Smalltalk git repository commit using `{{gtGitCommit:Repository-Name|commit=Commit-ID}}`, where `Repository-Name` is the name of the repository to be referenced and `Commit-ID` is the commit ID to be referenced. "
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-31T07:18:24.923607-03:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-31T07:18:24.923607-03:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "vKaO03JMRwK2qA7MGyzAFw=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "Inside Markdown tables, do not escape the `|` of an annotation with `\\` in table cells. Write annotations in cells exactly as in plain text:\n\n```markdown\n| Kind | Annotation |\n|---|---|\n| Correct | {{gtMethod:Object>>#initialize|label=#selector}} |\n| Incorrect | {{gtMethod:Object>>#initialize\\|label=#selector}} |\n```"
 						}
 					]
 				},
