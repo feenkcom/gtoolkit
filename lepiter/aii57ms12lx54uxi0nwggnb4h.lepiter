@@ -140,14 +140,14 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-01-13T22:53:48.024059+01:00"
+						"dateAndTimeString" : "2026-12-30T08:17:10.541606+02:00"
 					}
 				},
 				"uid" : {
 					"__type" : "uid",
 					"uidString" : "eVfBGnvxDQCI8CY3AReYsQ=="
 				},
-				"code" : "pages := LeDatabase gtBook pages.\r\rfile := FileLocator temp / 'GToolkitBook.txt'.\rfile ensureDelete.\rfile\r\twriteStreamDo: [ :aStream | \r\t\tpages\r\t\t\tdo: [ :aPage | \r\t\t\t\taStream\r\t\t\t\t\tnextPutAll: ((GtLLepiterContentExporter new\r\t\t\t\t\t\t\tpage: aPage;\r\t\t\t\t\t\t\texport) copyReplaceAll: 'Ludo' with: 'Bludo') ] ]."
+				"code" : "pages := LeDatabase gtBook pages.\r\rfile := FileLocator temp / 'GToolkitBook.txt'.\rfile ensureDelete.\rfile\r\twriteStreamDo: [ :aStream | \r\t\t| anExporter |\r\t\tanExporter := GtLLepiterContentExporter new.\r\t\tpages do: [ :aPage | anExporter page: aPage ].\r\t\taStream nextPutAll: (anExporter export copyReplaceAll: 'Ludo' with: 'Bludo') ]."
 			},
 			{
 				"__type" : "textSnippet",

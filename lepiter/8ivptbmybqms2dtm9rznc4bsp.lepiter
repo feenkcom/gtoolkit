@@ -29,7 +29,7 @@
 					"__type" : "time",
 					"time" : {
 						"__type" : "dateAndTime",
-						"dateAndTimeString" : "2026-12-27T11:56:35.219507+02:00"
+						"dateAndTimeString" : "2026-12-30T02:26:40.615471+02:00"
 					}
 				},
 				"uid" : {
@@ -39,7 +39,7 @@
 				"paragraphStyle" : {
 					"__type" : "textStyle"
 				},
-				"string" : "{{gtPackage:Gt4Llm-AgentSessions}} reads the sessions that coding agents, Claude Code and Codex, keep on disk, without starting the agents. It is one layer that knows no consumer: {{gtPackage:Gt4Llm-ACP}} builds on it to list stored sessions and continue them in a chat, and the agent workbench to follow a session while its agent writes it. To try it out, follow [[Agent sessions: a guided tour in snippets]]."
+				"string" : "{{gtPackage:Gt4Llm-AgentSessions}} reads the sessions that coding agents, Claude Code and Codex, keep on disk, without starting the agents. It is one layer that knows no consumer: {{gtPackage:Gt4Llm-ACP}} builds on it to list stored sessions and continue them in a chat, and the agent workbench to follow a session while its agent writes it. {{gtPackage:Gt4Llm-AgentSessions-UI}} shows a stored session as a chat, for reading (see Viewing a session below). To try it out, follow [[Agent sessions: a guided tour in snippets]]."
 			},
 			{
 				"__type" : "textSnippet",
@@ -814,7 +814,7 @@
 								"__type" : "time",
 								"time" : {
 									"__type" : "dateAndTime",
-									"dateAndTimeString" : "2026-12-27T11:57:24.25638+02:00"
+									"dateAndTimeString" : "2026-12-30T02:26:40.618776+02:00"
 								}
 							},
 							"uid" : {
@@ -824,7 +824,7 @@
 							"paragraphStyle" : {
 								"__type" : "textStyle"
 							},
-							"string" : "**Stores**: {{gtClass:GtLSessionStore}}, {{gtClass:GtLClaudeCodeSessionStore}}, {{gtClass:GtLCodexSessionStore}}. The sessions of one project folder: {{gtMethod:GtLSessionStore>>#forDirectory:}} ({{gtClass:GtLStoredSessionQuery}}). One session found by its id without reading the store: {{gtMethod:GtLSessionStore>>#storedSessionWithId:ifAbsent:}}."
+							"string" : "**Stores**: {{gtClass:GtLSessionStore}}, {{gtClass:GtLClaudeCodeSessionStore}}, {{gtClass:GtLCodexSessionStore}}. The sessions of one project folder: {{gtMethod:GtLSessionStore>>#forDirectory:}} ({{gtClass:GtLStoredSessionQuery}}). One session found by its id without reading the store: {{gtMethod:GtLSessionStore>>#storedSessionWithId:ifAbsent:}}. Whether a store has read its folder: {{gtMethod:GtLSessionStore>>#hasRead}}."
 						},
 						{
 							"__type" : "textSnippet",
@@ -851,7 +851,7 @@
 								"__type" : "time",
 								"time" : {
 									"__type" : "dateAndTime",
-									"dateAndTimeString" : "2026-12-27T11:57:24.258552+02:00"
+									"dateAndTimeString" : "2026-12-30T02:26:40.621618+02:00"
 								}
 							},
 							"uid" : {
@@ -861,7 +861,7 @@
 							"paragraphStyle" : {
 								"__type" : "textStyle"
 							},
-							"string" : "**Stored sessions**: {{gtClass:GtLStoredSession}}, {{gtClass:GtLFileStoredSession}} (a session whose conversation is one file), {{gtClass:GtLClaudeCodeStoredSession}}, {{gtClass:GtLCodexStoredSession}}, {{gtClass:GtLClaudeCodeSubagentSession}}. Where a value was found: {{gtClass:GtLStoredSessionSource}}."
+							"string" : "**Stored sessions**: {{gtClass:GtLStoredSession}}, {{gtClass:GtLFileStoredSession}} (a session whose conversation is one file), {{gtClass:GtLClaudeCodeStoredSession}}, {{gtClass:GtLCodexStoredSession}}, {{gtClass:GtLClaudeCodeSubagentSession}}. Where a value was found: {{gtClass:GtLStoredSessionSource}}. What a search of sessions matches, without reading a conversation: {{gtMethod:GtLStoredSession>>#searchText}}, and the first line of the first prompt, read from the start of the file ({{gtMethod:GtLStoredSession>>#firstPromptLine}})."
 						},
 						{
 							"__type" : "textSnippet",
@@ -962,7 +962,7 @@
 								"__type" : "time",
 								"time" : {
 									"__type" : "dateAndTime",
-									"dateAndTimeString" : "2026-12-27T11:57:24.263841+02:00"
+									"dateAndTimeString" : "2026-12-30T02:26:40.624663+02:00"
 								}
 							},
 							"uid" : {
@@ -972,7 +972,7 @@
 							"paragraphStyle" : {
 								"__type" : "textStyle"
 							},
-							"string" : "**Consumers**: the layer names none, so a consumer extends it from its own package:\n- an item in the context menu of a row of a Sessions list: a `<gtAction>` method of the stored session whose target is {{gtClass:GtLStoredSessionsListTarget}} ({{gtPackage:Gt4Llm-ACP}}'s Continue is one);\n- its own objects kept with a session: {{gtMethod:GtLStoredSession>>#propertyAt:put:}};\n- its own model of a conversation, built from the entries: {{gtClass:GtLSessionEntryVisitor}}."
+							"string" : "**Consumers**: the layer names none, so a consumer extends it from its own package:\n- an item in the context menu of a row of a Sessions list: a `<gtAction>` method of the stored session whose target is {{gtClass:GtLStoredSessionsListTarget}} ({{gtPackage:Gt4Llm-ACP}}'s Continue is one); the toolbar of the session's chat tool shows the same `<gtAction>` methods;\n- its own objects kept with a session: {{gtMethod:GtLStoredSession>>#propertyAt:put:}};\n- its own model of a conversation, built from the entries: {{gtClass:GtLSessionEntryVisitor}}."
 						},
 						{
 							"__type" : "textSnippet",
@@ -1043,6 +1043,749 @@
 					"__type" : "textStyle"
 				},
 				"string" : "# Implementation"
+			},
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.361631+02:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.361631+02:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "tgwhy7SnS8Wpe8qJKqasaw=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "Inspecting a stored session that has a conversation file opens it on a tool, {{gtClass:GtLStoredSessionTool}}, with its plain views in the next tab. The tool reads the file once, in the background, and shows the conversation as a chat. Its toolbar has the `<gtAction>` methods of the stored session, so a consumer's actions are there ({{gtPackage:Gt4Llm-ACP}}'s Continue and Load session), and Refresh, which reads the file again."
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.480328+02:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.480328+02:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "B4wiKLWSQx2+CYtNwPeALQ=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "{{gtExample:GtLStoredSessionToolExamples>>#storedSessionOpensOnTheSessionTool|codeExpanded=false|previewExpanded=true|previewHeight=450}}"
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [ ]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.599135+02:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.599135+02:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "VXQjkPXkQVmy+SWcLHVxOw=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "The viewer knows no agent client and no other chat: it uses this layer and, for answers in Markdown, the styler of {{gtPackage:Gt4LlmCore}}. Its code is {{gtPackage:Gt4Llm-AgentSessions-UI}}, its examples {{gtPackage:Gt4Llm-AgentSessions-UI-Examples}}."
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:26:59.834091+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.679907+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "cUEq94iERVyKrzhhIn6yZQ=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "A {{gtClass:GtLSessionChat}} is made from the entries of a read: a {{gtClass:GtLSessionChatTurn}} per prompt, with its tool calls ({{gtClass:GtLSessionChatToolCall}}: the call, its result and the notification of its end), thoughts, answers and events. {{gtClass:GtLSessionChatBuilder}}, a {{gtClass:GtLSessionEntryVisitor}}, makes the turns."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:26:59.951517+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.682388+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "t8svV75yRY+UfAmzjnjyIg=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "A chat can grow with its file. `GtLSessionChat growingOn: aStoredSession` ({{gtMethod:GtLSessionChat class>>#growingOn:}}) starts it empty, knowing its session: its agent's name, its sub-agents' files and its title. A consumer that follows the file gives the chat each batch its entries' reader reads ({{gtMethod:GtLSessionChat>>#addBatch:}}): the builder visits only the batch's entries and goes on with the turns it made, which stay the same objects. The chat builds its turns again only when the file was replaced, or when a batch moves an entry read before on or off the latest branch (a rewind or a retry). The branches grow the same way ({{gtMethod:GtLClaudeCodeBranches>>#growWith:}}): a batch costs what it holds, also in a file with thousands of left records, and a file that grows line by line finds its latest branch once. A format without a stored session grows the same way on its entry reader: `GtLSessionChat growingWith: anEntryReader` ({{gtMethod:GtLSessionChat class>>#growingWith:}}), named by its consumer ({{gtMethod:GtLSessionChat>>#agentName:}}). A chat made after its consumer read part of the file catches up first: it reads with its own reader up to the consumer's offset ({{gtMethod:GtLSessionChat>>#readUpTo:}}) and then grows with the consumer's batches. The chat reads nothing by itself otherwise: the stored-session viewer reads the file once and never grows it."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.069418+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.683579+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "zE597yFrQi6xqz3Fu1dIPg=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "The chat's lock ({{gtMethod:GtLSessionChat>>#critical:}}) guards its turns: the chat grows under it, and its view reads under it. The lock must be reentrant ({{gtMethod:GtLSessionChat>>#lock:}}). The chat's run ({{gtMethod:GtLSessionChat>>#run}}, a {{gtClass:GtLSessionChatRun}}) is its one seam to what the file does not say: what a turn says of its answer ({{gtClass:GtLSessionChatTurnState}}: answered, no answer, interrupted, working, waiting for the user's permission), the turn of a prompt the file does not show yet, and what the row of a tool call adds, as data ({{gtClass:GtLSessionChatToolCallExtra}}: a button or a flag, which the view renders), with a version that changes when that does ({{gtMethod:GtLSessionChatRun>>#version}}); before an update the consumer asks the run to take its facts again ({{gtMethod:GtLSessionChatRun>>#refreshFacts}}). The run of a stored file says only what the file says; a consumer that follows a running agent gives the chat a run of its own."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.194238+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.684728+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "g8f8JoSmTECbW4RVYch/ow=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "What the chat shows:\n- the latest branch only; what a rewind or a retry left shows on request (Left branches);\n- an answer once, though Codex records it more than once;\n- the output tokens of a turn, each message counted once;\n- the duration of a turn as its file records it, else from its prompt to its last step;\n- a tool of an MCP server with its server (gt-image: smalltalkCodeEvaluation);\n- an error of the API as an error, not as an answer;\n- a tool call the user interrupted as interrupted, not failed;\n- a pasted image or document by its type, its media type and its size: a chat that follows a file keeps no data of it ({{gtMethod:GtLSessionPrompt>>#forgetAttachmentData}});\n- the sub-agents of a call, one for an Agent or Task call and each agent of a Workflow call, with the sub-agent that wrote each entry and what Claude Code reports of each ({{gtMethod:GtLSessionChatToolCall>>#subagentEntries}}, {{gtMethod:GtLSessionChatToolCall>>#subagentUsages}});\n- a command the user ran in bash mode (! git status) and its output, as a local command;\n- for a file that cannot be opened, the reason in the place of the chat;\n- a turn whose agent went on after the next prompt, typed while it worked, says so in the place of an answer;\n- a turn that cannot be shown says so in its row, and the others show;\n- a turn that a background task started, with the task that finished in the place of a prompt;\n- the sub-agent of a call: a side chain of the file as a chat of its own, or a Claude Code sidecar, opened in the next pane;\n- a Codex sub-agent, a child thread of its own, in the Sub-agents tab of its thread: Codex links it to the thread, not to a call."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.804203+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.804203+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "kzbZmJM+RIiD6kkmv/HG0w=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "The view, {{gtClass:GtLSessionChatElement}}, is for reading, in the look of the ACP chat of gt4llm: a card for each prompt and a card for the agent, each under a caption with its role on a light grey label and small grey details (time, duration, output tokens), by one rule that another view of the chat can follow ({{gtMethod:GtLSessionChatTurn>>#agentCaptionPartsWith:}}, {{gtMethod:GtLSessionChatTurn>>#promptRole}}, {{gtMethod:GtLSessionChatTurn>>#promptCaptionParts}})."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.804834+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.804834+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "Mn8F+h/+R46AqyIFDrS5Kw=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "The prompt, the work and the answer are each a section that collapses to one line, its triangle centred on the first line it shows, in the light grey of the expander. The prompt and the answer, styled as Markdown, are open at first and collapse to the beginning of their open text, as the ACP chat's preview: the same styled text in the same kind of editor, one line high ({{gtClass:GtLSessionChatPreviewElement}}, {{gtMethod:GtLSessionChatPreviewElement class>>#previewOf:}}). The work is a line of badges, the tool calls counted by tool (all of them up to five tools, else the four called most and how many other tools) and the failed calls, the other steps by kind (\"1 interim answer\", the row's name of a text the agent said before the end of its turn), then the latest step, its tool in a badge before its input; the line stays when the work expands to a row per step, each tool by its name in a badge on the colour of how its call ended. A tool is named by one rule, an MCP tool by its server ({{gtMethod:GtLSessionChatToolCall class>>#displayNameOf:}}), and its row says what it was asked ({{gtMethod:GtLSessionToolUse>>#inputSummary}}): the main argument, else every argument as name and value, a dictionary or a list as its items. The parts of a row keep their natural width while the row has room; in a narrow pane the input shrinks first, down to a few characters, then the name and the extras, the widest first, each ending with an ellipsis ({{gtMethod:GtLSessionChatWorkElement>>#fitPartsOf:}}). In a narrow pane the parts of a caption and the badges wrap, a latest step that starts a line of its own has no dot before it, and a one-line text that does not fit ends with an ellipsis."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.8053+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.8053+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "YZf2snWqTjWYZ8NmNXUc7Q=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "A section builds what it holds only once it is open: the rows of the work ({{gtClass:GtLSessionChatWorkElement}}) only once the line is expanded. A work shows its first hundred steps, then a Show all button adds the others after them, in the same rows and in their order, so that the reader stays where they are; it adds them in slices, one a frame, each as large as the rows it added before ({{gtMethod:GtLSessionChatWorkElement>>#showNextSlice}}), so that a long work takes a few frames. A long answer is cut, with a button that opens it whole. The list of turns builds only the turns in view, so a large session shows as fast as a small one."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.806839+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:32:28.519139+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "YbQSC1MYTn+Tb6n+IfwC9g=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "A consumer that grows the chat sends {{gtMethod:GtLSessionChatElement>>#update}}: the view adds the turns that came and binds again only the turns in view whose shown parts changed, keeping the rows of an open work that did not change, and keeps the sections the user opened. Following is decided when content arrives, as in the ACP chat: when the end was in view just before the update ({{gtMethod:GtLSessionChatElement>>#wasAtTheEndBeforeTheChange}}), the view shows the end again, also when only the last turn grew, and keeps it in view on the rows' real heights through the next layouts, also when a row grows a frame later ({{gtMethod:GtLSessionChatElement>>#showTheEnd}}), until the user scrolls up or presses the mouse in the list, its scrollbar too ({{gtMethod:GtLSessionChatElement>>#stopReachingTheEnd}}). So a user who is not at the end stays where they are, and Last turn and a resize that keeps the end in view show the end. A turn that did not end says so, and an answered turn never says that it has no answer. Its Left branches toggle is its own: it shows the chat's companion with the left branches ({{gtMethod:GtLSessionChat>>#withLeftBranches:}}), so that the chat and its other views keep what they show."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.807218+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.807218+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "Ip252cTAT4OMWS32fWSLug=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "The viewer writes every time one way, in local time, date first, to the minute ({{gtMethod:GtLStoredSession class>>#timeTextOf:}}): the captions, the Turns view and the sidebar."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.807712+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.807712+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "bf8ejjrVRTiHscyiHpd/Iw=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "{{gtExample:GtLSessionChatElementExamples>>#chatShowsATurnPerPrompt|codeExpanded=false|previewExpanded=true|previewHeight=450}}"
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.80808+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T16:23:22.80808+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "S/efLJ2pQOKRBT25cDIgiw=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "{{gtExample:GtLSessionChatElementExamples>>#workSummaryShowsBadgesOfToolsAndFailures|codeExpanded=false|previewExpanded=true|previewHeight=250}}"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.716366+02:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:26:59.716366+02:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "CPTIthDPQw+T2bP/DA9/Tg=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "## The chat"
+						},
+						{
+							"__type" : "textSnippet",
+							"children" : {
+								"__type" : "snippets",
+								"items" : [
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.436763+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T05:33:31.910923+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "1x+N055nSouSskvoRN/TqQ=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "Maximized in its pane, the tool shows a sidebar ({{gtClass:GtLStoredSessionNavigation}}): the sessions of the stored session's store, or, for a session that no store listed, of a store of its folder, read for it. This folder keeps those of the shown session's project folder, and lists the sessions of another folder when the tool shows a session of it. A click on a session or on a search result shows it in the same tool; what the session before had read is dropped. A consumer that prepared the session it opened hands the same preparation to each session the viewer shows in its place or opens from it, a sub-agent's or a parent ({{gtMethod:GtLStoredSession>>#sessionPreparation:}}, {{gtMethod:GtLStoredSession>>#prepareOther:}}): {{gtPackage:Gt4Llm-ACP}} hands its registry this way."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.553753+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T05:33:31.908213+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "6kLsBA5IRJ+bh5xzJKMfog=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "Listing and searching read no conversation. The Sessions search matches {{gtMethod:GtLStoredSession>>#searchText}}: the title, project folder, id, time (as the sidebar shows it) and agent, what listing read. First prompts matches the first line of a session's first prompt: on its first query it reads the first 64 KB of each session's file, and keeps the lines until Refresh. The preview of a result is the session's Details view ({{gtMethod:GtLStoredSession>>#searchPreviewElement}}), which the search of {{gtPackage:Gt4Llm-ACP}} uses too."
+									},
+									{
+										"__type" : "textSnippet",
+										"children" : {
+											"__type" : "snippets",
+											"items" : [ ]
+										},
+										"createEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"createTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.671299+02:00"
+											}
+										},
+										"editEmail" : {
+											"__type" : "email",
+											"emailString" : "<unknown>"
+										},
+										"editTime" : {
+											"__type" : "time",
+											"time" : {
+												"__type" : "dateAndTime",
+												"dateAndTimeString" : "2026-12-30T02:27:00.671299+02:00"
+											}
+										},
+										"uid" : {
+											"__type" : "uid",
+											"uidString" : "4mTSi/+URzaVvYZnfiJRrw=="
+										},
+										"paragraphStyle" : {
+											"__type" : "textStyle"
+										},
+										"string" : "{{gtExample:GtLStoredSessionNavigationExamples>>#clickSwitchesTheSessionInPlace|codeExpanded=false|previewExpanded=true|previewHeight=400}}"
+									}
+								]
+							},
+							"createEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"createTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:27:00.316079+02:00"
+								}
+							},
+							"editEmail" : {
+								"__type" : "email",
+								"emailString" : "<unknown>"
+							},
+							"editTime" : {
+								"__type" : "time",
+								"time" : {
+									"__type" : "dateAndTime",
+									"dateAndTimeString" : "2026-12-30T02:27:00.316079+02:00"
+								}
+							},
+							"uid" : {
+								"__type" : "uid",
+								"uidString" : "mno2w7jxTOiG/Dx7dtGw7Q=="
+							},
+							"paragraphStyle" : {
+								"__type" : "textStyle"
+							},
+							"string" : "## Moving through the store"
+						}
+					]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-30T02:26:59.234994+02:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "<unknown>"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-30T02:26:59.234994+02:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "9OkB7xkGRLm4683wTSVhkw=="
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "# Viewing a session"
 			}
 		]
 	},
